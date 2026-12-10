@@ -9,7 +9,7 @@
   --lime / --lime-ink : the brand fill and the text that sits on it (same in every theme)
   --accent            : accent for text and strokes, readable on the current background
   --em-color/--em-bg  : how italic words in headings are marked (highlighter on light, lime text on dark)
-  Themes: :root follows the system; .t-light, .t-dark and .t-lime force a band to one look.
+  Themes: the page base (header, home hero) is always light; .t-light, .t-dark and .t-lime force a band to one look.
 */
 :root {
   --lime: #c6f135;
@@ -37,24 +37,6 @@
   --em-bg: var(--mark);
   --shadow: 0 1px 0 rgba(18, 19, 15, .04), 0 18px 40px -22px rgba(18, 19, 15, .35);
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e0f0c;
-    --paper-2: #161812;
-    --card: #191b15;
-    --ink: #eceee4;
-    --ink-2: #c9ccbf;
-    --muted: #9a9d8f;
-    --line: #2b2e25;
-    --grid: rgba(236, 238, 228, .045);
-    --accent: #c6f135;
-    --ok: #8fe05a;
-    --em-color: var(--lime);
-    --em-bg: none;
-    --shadow: 0 1px 0 rgba(0, 0, 0, .2), 0 24px 50px -24px rgba(0, 0, 0, .85);
-    color-scheme: dark;
-  }
 }
 .t-dark {
   --paper: #0e0f0c;

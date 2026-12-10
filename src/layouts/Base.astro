@@ -33,8 +33,7 @@ const esPath = lang === 'es' ? path : alt.path;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
-    <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f2ec" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
     <link rel="alternate" hreflang="es" href={new URL(esPath, Astro.site)} />

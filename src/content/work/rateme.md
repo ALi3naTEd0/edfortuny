@@ -6,6 +6,13 @@ years: "2024–2026"
 order: 3
 stack: [Flutter, Dart, SQLite, GitHub Actions]
 repo: https://github.com/ALi3naTEd0/RateMe
+cover: /img/rateme-album.webp
+coverAlt: "Rate Me! album view with a track-by-track rating table"
+icon: /img/rateme-icon.png
+role: "Solo: design, code, releases"
+facts:
+  - { k: "Sources", v: "Apple Music, Spotify, Deezer, Discogs, Bandcamp" }
+  - { k: "Runs on", v: "Android · desktop · web" }
 ---
 
 ## What it does
@@ -15,3 +22,5 @@ Rate Me! lets music lovers rate every song of an album on a 0–10 scale and get
 ## How it's built
 
 One Flutter codebase for Android, desktop and web, with local storage and GitHub Actions building the release artifacts.
+
+![Rate Me! search: paste a link or search albums](/img/rateme-search.webp)

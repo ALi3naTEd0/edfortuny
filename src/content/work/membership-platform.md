@@ -5,6 +5,11 @@ kind: client
 years: "2026"
 order: 4
 stack: [Vercel, Supabase, Stripe, Cloudflare, Resend]
+role: "Architecture and full build"
+facts:
+  - { k: "Tiers", v: "5, billed monthly" }
+  - { k: "Card data on our servers", v: "None" }
+  - { k: "Plan changes", v: "Instant, prorated" }
 ---
 
 ## What the club needed

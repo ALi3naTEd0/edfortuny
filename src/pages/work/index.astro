@@ -1,22 +1,51 @@
 ---
 import Base from '../../layouts/Base.astro';
-import WorkCard from '../../components/WorkCard.astro';
+import Diagram from '../../components/Diagram.astro';
+import { diagrams } from '../../data/diagrams';
 import { getCollection } from 'astro:content';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const products = work.filter((w) => w.data.kind === 'product');
-const client = work.filter((w) => w.data.kind === 'client');
 ---
 
-<Base title="Work — Eduardo Fortuny" description="Products I build and the kind of work I do for clients.">
-  <h1>Work</h1>
-  <p class="muted prose">Products I design, build and ship on my own, and the kind of work I do for clients. Client projects are described by what was built, without naming the client.</p>
-  <h2>My products</h2>
-  <div class="grid">{products.map((w) => <WorkCard slug={w.id} {...w.data} />)}</div>
-  <h2>Client work</h2>
-  <div class="grid">{client.map((w) => <WorkCard slug={w.id} {...w.data} />)}</div>
+<Base title="Work — Eduardo Fortuny" description="Products I build and ship, and the kind of work I do for clients.">
+  <section class="wrap top">
+    <p class="eyebrow">Work / {work.length} cases</p>
+    <h1>Things I <em>built</em>, and why they exist.</h1>
+    <p class="lede">My own products are open source. Client projects are described by what was built and how, never by who it was for.</p>
+  </section>
+
+  <section class="wrap list">
+    {work.map((w, i) => (
+      <a class="row reveal" href={`/work/${w.id}/`}>
+        <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+        <div class="txt">
+          <span class="eyebrow">{w.data.kind === 'product' ? 'My product' : 'Client work'} · {w.data.years}</span>
+          <h2>{w.data.title}</h2>
+          <p class="muted">{w.data.summary}</p>
+          <ul class="tags">{w.data.stack.slice(0, 5).map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div class="vis">
+          {w.data.cover ? <img src={w.data.cover} alt="" loading="lazy" /> : diagrams[w.id] ? <Diagram compact {...diagrams[w.id]} /> : null}
+        </div>
+      </a>
+    ))}
+  </section>
 </Base>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .top { padding-top: clamp(48px, 8vw, 104px); max-width: 980px; margin-left: auto; margin-right: auto; }
+  .top h1 { margin: 16px 0 20px; }
+  .list { margin-top: clamp(40px, 6vw, 72px); }
+  .row { display: grid; grid-template-columns: 60px 1fr 380px; gap: 28px; align-items: center; padding: 32px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row:hover { color: var(--ink); }
+  .row:hover h2 { color: var(--accent); }
+  .n { font-size: .85rem; color: var(--accent); align-self: start; padding-top: 6px; }
+  .txt h2 { margin: 8px 0 10px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); transition: color .15s; }
+  .txt p { max-width: 56ch; }
+  .vis { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--card); aspect-ratio: 16 / 10; display: grid; place-items: center; transition: transform .25s; }
+  .row:hover .vis { transform: rotate(-1deg) scale(1.02); }
+  .vis img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .vis :global(.diagram) { width: 100%; }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; gap: 14px; } .n { padding: 0; } }
 </style>

@@ -6,6 +6,14 @@ years: "2025–2026"
 order: 2
 stack: [Go, Flutter, WebSocket, GitHub Actions, AppImage, Inno Setup]
 repo: https://github.com/ALi3naTEd0/CatchMe
+cover: /img/catchme.webp
+coverAlt: "CatchMe on macOS: downloads view with a link field and engine connected"
+icon: /img/catchme-icon.png
+role: "Engine rewrite, app, CI and installers"
+facts:
+  - { k: "Engine", v: "Go, parallel byte ranges" }
+  - { k: "Survives", v: "Restarts, drops, stalls" }
+  - { k: "Tested on", v: "Linux · macOS · Windows in CI" }
 ---
 
 ## What it is

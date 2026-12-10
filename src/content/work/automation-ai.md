@@ -5,6 +5,11 @@ kind: client
 years: "2025–2026"
 order: 6
 stack: [n8n, Podman, WhatsApp, Claude, respond.io]
+role: "Design, hosting, training"
+facts:
+  - { k: "Hosting", v: "Self-hosted, containers" }
+  - { k: "Delivery", v: "WhatsApp" }
+  - { k: "Extra infra for AI v1", v: "None" }
 ---
 
 ## Workflow automation

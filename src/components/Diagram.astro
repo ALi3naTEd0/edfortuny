@@ -1,0 +1,82 @@
+---
+// Small declarative architecture diagram. Nodes in viewBox units; edges auto-route
+// horizontally or vertically depending on relative position.
+export interface DNode { id: string; x: number; y: number; w?: number; h?: number; label: string; sub?: string; kind?: 'hub' | 'ext' | 'zone' | 'plain' }
+export interface DEdge { from: string; to: string; label?: string; dashed?: boolean }
+interface Props { nodes: DNode[]; edges: DEdge[]; width?: number; height?: number; title: string; compact?: boolean }
+const { nodes, edges, width = 760, height = 360, title, compact = false } = Astro.props;
+const W = 170, H = 58;
+const byId = Object.fromEntries(nodes.map((n) => [n.id, { w: W, h: H, kind: 'plain', ...n }]));
+const paths = edges.map((e) => {
+  const a = byId[e.from], b = byId[e.to];
+  const ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
+  const horiz = Math.abs(bx - ax) > Math.abs(by - ay);
+  let d, lx, ly;
+  if (horiz) {
+    const sx = bx > ax ? a.x + a.w : a.x, ex = bx > ax ? b.x - 6 : b.x + b.w + 6;
+    const mx = (sx + ex) / 2;
+    d = `M${sx},${ay} C${mx},${ay} ${mx},${by} ${ex},${by}`; lx = mx; ly = (ay + by) / 2 - 8;
+  } else {
+    const sy = by > ay ? a.y + a.h : a.y, ey = by > ay ? b.y - 6 : b.y + b.h + 6;
+    const my = (sy + ey) / 2;
+    d = `M${ax},${sy} C${ax},${my} ${bx},${my} ${bx},${ey}`; lx = (ax + bx) / 2 + 8; ly = my + 4;
+  }
+  return { d, lx, ly, horiz, ...e };
+});
+const zones = nodes.filter((n) => n.kind === 'zone');
+const boxes = nodes.filter((n) => n.kind !== 'zone');
+---
+
+<figure class:list={['diagram', { compact }]}>
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title}>
+    <title>{title}</title>
+    <defs>
+      <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah" /></marker>
+    </defs>
+    {zones.map((z) => {
+      const n = byId[z.id];
+      return (
+        <g>
+          <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="16" class="zone" />
+          <text x={n.x + 16} y={n.y + 24} class="zl">{n.label}</text>
+        </g>
+      );
+    })}
+    {paths.map((p) => (
+      <g>
+        <path d={p.d} class:list={['wire', { dashed: p.dashed }]} marker-end="url(#arw)" />
+        {p.label && <text x={p.lx} y={p.ly} class="el" text-anchor={p.horiz ? 'middle' : 'start'}>{p.label}</text>}
+      </g>
+    ))}
+    {boxes.map((b) => {
+      const n = byId[b.id];
+      return (
+        <g>
+          <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="10" class:list={['box', n.kind]} />
+          <text x={n.x + 14} y={n.y + (n.sub ? 25 : n.h / 2 + 5)} class="t">{n.label}</text>
+          {n.sub && <text x={n.x + 14} y={n.y + 44} class="s">{n.sub}</text>}
+        </g>
+      );
+    })}
+  </svg>
+</figure>
+
+<style>
+  .diagram { margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+  .diagram.compact { padding: 10px; border: 0; background: transparent; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  @media (max-width: 640px) { .diagram:not(.compact) { overflow-x: auto; } .diagram:not(.compact) svg { min-width: 600px; } }
+  .zone { fill: color-mix(in srgb, var(--paper-2) 70%, transparent); stroke: var(--line); stroke-dasharray: 4 4; }
+  .zl { font: 500 10.5px var(--mono); letter-spacing: .14em; fill: var(--muted); text-transform: uppercase; }
+  .box { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+  .box.hub { fill: color-mix(in srgb, var(--accent) 12%, var(--card)); stroke: var(--accent); stroke-width: 1.6; }
+  .box.ext { fill: var(--paper-2); }
+  .t { font: 600 14px var(--sans); fill: var(--ink); }
+  .s { font: 400 11.5px var(--mono); fill: var(--muted); }
+  .wire { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+  .wire.dashed { stroke: var(--accent); stroke-dasharray: 6 5; animation: flow 1.2s linear infinite; }
+  .ah { fill: var(--muted); }
+  .el { font: 500 10.5px var(--mono); fill: var(--ink-2); paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+  .compact .el { stroke: var(--paper); }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+</style>

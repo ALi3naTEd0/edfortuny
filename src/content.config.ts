@@ -12,6 +12,11 @@ const work = defineCollection({
     order: z.number(),
     repo: z.string().url().optional(),
     site: z.string().url().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    icon: z.string().optional(),
+    role: z.string().optional(),
+    facts: z.array(z.object({ k: z.string(), v: z.string() })).default([]),
   }),
 });
 

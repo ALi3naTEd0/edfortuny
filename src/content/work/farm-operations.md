@@ -5,6 +5,11 @@ kind: client
 years: "2025–2026"
 order: 5
 stack: [Python, Flet, Tkinter, pandas, matplotlib, GitHub API, Asana]
+role: "Apps, sync design, Asana rollout"
+facts:
+  - { k: "Platforms", v: "Desktop · web · Android" }
+  - { k: "Server to maintain", v: "None" }
+  - { k: "Offline", v: "Yes, syncs when back" }
 ---
 
 ## The situation

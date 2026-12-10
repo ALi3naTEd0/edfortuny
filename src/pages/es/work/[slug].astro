@@ -1,0 +1,11 @@
+---
+import WorkCase from '../../../components/pages/WorkCase.astro';
+import { getWork } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const work = await getWork('es');
+  return work.map((entry, i) => ({ params: { slug: entry.slug }, props: { entry, next: work[(i + 1) % work.length] } }));
+}
+const { entry, next } = Astro.props;
+---
+<WorkCase lang="es" entry={entry} next={next} />

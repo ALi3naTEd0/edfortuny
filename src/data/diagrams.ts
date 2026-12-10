@@ -2,7 +2,7 @@ import type { DNode, DEdge } from '../components/Diagram.astro';
 
 type D = { title: string; width: number; height: number; nodes: DNode[]; edges: DEdge[] };
 
-export const diagrams: Record<string, D> = {
+const base: Record<string, D> = {
   'membership-platform': {
     title: 'Membership platform: members reach the app through Cloudflare; the app uses Supabase for accounts and data, Stripe for billing and Resend for email.',
     width: 780, height: 330,
@@ -64,3 +64,39 @@ export const diagrams: Record<string, D> = {
     ],
   },
 };
+
+const es: Record<string, string> = {
+  // titles
+  'Membership platform: members reach the app through Cloudflare; the app uses Supabase for accounts and data, Stripe for billing and Resend for email.':
+    'Plataforma de membresías: los socios entran a la app a través de Cloudflare; la app usa Supabase para cuentas y datos, Stripe para cobros y Resend para correo.',
+  'Farm operations: field and office teams use two Python apps that sync a shared file through the GitHub API, with backups and exports.':
+    'Operación agrícola: campo y oficina usan dos apps en Python que sincronizan un archivo compartido por la API de GitHub, con respaldos y exportaciones.',
+  'Automation and AI: n8n pulls from business tools and delivers WhatsApp alerts; an orchestrator routes requests to specialist agents with a shared profile.':
+    'Automatización e IA: n8n toma datos de las herramientas del negocio y manda avisos por WhatsApp; un orquestador reparte cada petición entre agentes especialistas con un perfil compartido.',
+  // nodes and edges
+  Member: 'Socio', 'any device': 'cualquier dispositivo', 'Web app': 'App web',
+  'auth · row-level isolation': 'auth · aislamiento por fila', '5 tiers · proration': '5 niveles · prorrateo',
+  'mail from club domain': 'correo del dominio del club', accounts: 'cuentas', billing: 'cobros', receipts: 'recibos',
+  'Field + office': 'Campo + oficina', 'Batch control': 'Control de lotes', 'In/out log': 'Entradas y salidas',
+  Exports: 'Exportaciones', 'Local cache': 'Caché local', 'works offline': 'funciona sin red',
+  'Shared file': 'Archivo compartido', 'Auto backups': 'Respaldos', 'every sync': 'en cada sync',
+  '3 sites · templates': '3 sitios · plantillas', sync: 'sync',
+  Workflows: 'Flujos', 'Business tools': 'Herramientas', 'sheets · APIs · CRM': 'hojas · APIs · CRM',
+  'alerts · summaries': 'avisos · resúmenes', 'Multi-agent AI': 'IA multiagente', You: 'Tú', 'one chat': 'un solo chat',
+  Orchestrator: 'Orquestador', 'routes · remembers': 'reparte · recuerda', Strategy: 'Estrategia', Editing: 'Edición',
+  Analysis: 'Análisis', Research: 'Investigación', 'schedule · webhook': 'horario · webhook', send: 'envía',
+  'GitHub API · merge': 'API de GitHub · fusiona', 'self-hosted · Podman': 'en casa · Podman', 'Tkinter · desktop': 'Tkinter · escritorio',
+};
+
+const tr = (lang: 'en' | 'es', s?: string) => (s && lang === 'es' ? es[s] ?? s : s);
+
+export function diagramsFor(lang: 'en' | 'es'): Record<string, D> {
+  return Object.fromEntries(
+    Object.entries(base).map(([k, d]) => [k, {
+      ...d,
+      title: tr(lang, d.title)!,
+      nodes: d.nodes.map((n) => ({ ...n, label: tr(lang, n.label)!, sub: tr(lang, n.sub) })),
+      edges: d.edges.map((e) => ({ ...e, label: tr(lang, e.label) })),
+    }]),
+  );
+}

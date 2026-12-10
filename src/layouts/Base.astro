@@ -1,25 +1,28 @@
 ---
 import '../styles/global.css';
+import { ui, langOf, alternate, href } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
 }
-const {
-  title = 'Eduardo Fortuny — Independent IT & software consultant',
-  description = 'I build and ship software end to end and automate the busywork. Go, Python, Svelte, Flutter, Cloudflare, CI/CD and AI automation. Mérida, Mexico.',
-} = Astro.props;
 const path = Astro.url.pathname;
+const lang = langOf(path);
+const t = ui[lang];
+const alt = alternate(path);
+const { title = t.titleDefault, description = t.descDefault } = Astro.props;
 const nav = [
-  { href: '/work/', label: 'Work' },
-  { href: '/#services', label: 'Services' },
-  { href: '/blog/', label: 'Writing' },
+  { href: href(lang, '/work/'), label: t.nav.work },
+  { href: href(lang, '/#services'), label: t.nav.services },
+  { href: href(lang, '/blog/'), label: t.nav.writing },
 ];
 const linkedin = 'https://www.linkedin.com/in/eduardo-antonio-fortuny-ruvalcaba-a7296391/';
+const enPath = lang === 'en' ? path : alt.path;
+const esPath = lang === 'es' ? path : alt.path;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang === 'es' ? 'es-MX' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,22 +32,43 @@ const linkedin = 'https://www.linkedin.com/in/eduardo-antonio-fortuny-ruvalcaba-
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
     <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+    <link rel="alternate" hreflang="es" href={new URL(esPath, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site)} />
+    <script is:inline>
+      // First visit only: send Spanish-speaking browsers to /es/. An explicit choice in the switch wins forever.
+      (function () {
+        try {
+          var k = 'ef-lang', saved = localStorage.getItem(k), p = location.pathname, onEs = p === '/es' || p.indexOf('/es/') === 0;
+          if (saved) return;
+          if (!onEs && (navigator.language || '').toLowerCase().indexOf('es') === 0) {
+            localStorage.setItem(k, 'es');
+            location.replace('/es' + p + location.hash);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <header class="site">
       <div class="wrap bar">
-        <a class="brand" href="/" aria-label="edfortuny, home">
+        <a class="brand" href={href(lang, '/')} aria-label="edfortuny">
           <span class="mark">ef</span><span class="name">edfortuny</span>
         </a>
         <nav aria-label="Main">
           {nav.map((n) => (
-            <a href={n.href} aria-current={!n.href.includes('#') && path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+            <a class="nl" href={n.href} aria-current={!n.href.includes('#') && path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
-          <a class="cta" href={linkedin}><span class="dot" aria-hidden="true"></span>Available</a>
+          <div class="lang" role="group" aria-label="Language / Idioma">
+            <a href={enPath} hreflang="en" lang="en" data-lang="en" aria-current={lang === 'en' ? 'true' : undefined} title={lang === 'es' ? ui.es.switchLabel : undefined}>EN</a>
+            <a href={esPath} hreflang="es" lang="es" data-lang="es" aria-current={lang === 'es' ? 'true' : undefined} title={lang === 'en' ? ui.en.switchLabel : undefined}>ES</a>
+          </div>
+          <a class="cta" href={linkedin}><span class="dot" aria-hidden="true"></span><span class="ctat">{t.available}</span></a>
         </nav>
       </div>
     </header>
@@ -54,21 +78,27 @@ const linkedin = 'https://www.linkedin.com/in/eduardo-antonio-fortuny-ruvalcaba-
     <footer class="site">
       <div class="wrap">
         <div class="big">
-          <p class="eyebrow">Next step</p>
-          <h2>Got a process that eats your <em>week</em>?</h2>
-          <p class="lede">Tell me how it works today. I'll tell you what I'd build, what it costs to keep running, and what I wouldn't automate.</p>
+          <p class="eyebrow">{t.footEyebrow}</p>
+          <h2>{t.footTitle[0]}<em>{t.footTitle[1]}</em>{t.footTitle[2]}</h2>
+          <p class="lede">{t.footLede}</p>
           <p class="actions">
-            <a class="btn primary" href={linkedin}>Message me on LinkedIn <span class="arr">→</span></a>
+            <a class="btn primary" href={linkedin}>{t.footCta} <span class="arr">→</span></a>
             <a class="btn" href="https://github.com/ALi3naTEd0">GitHub</a>
           </p>
         </div>
         <div class="fine">
-          <span>© {new Date().getFullYear()} Eduardo Fortuny · Mérida, Yucatán, Mexico</span>
-          <span class="mono">Built with Astro · static · no trackers</span>
+          <span>© {new Date().getFullYear()} Eduardo Fortuny · {t.footFine}</span>
+          <span class="mono">{t.footBuilt}</span>
         </div>
       </div>
     </footer>
     <script>
+      document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          try { localStorage.setItem('ef-lang', a.dataset.lang!); } catch {}
+          if (location.hash) { e.preventDefault(); location.href = a.getAttribute('href') + location.hash; }
+        });
+      });
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       }, { rootMargin: '0px 0px -8% 0px' });
@@ -85,17 +115,22 @@ const linkedin = 'https://www.linkedin.com/in/eduardo-antonio-fortuny-ruvalcaba-
   .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
   .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--ink); color: var(--accent); font: italic 700 1.1rem/1 var(--serif); }
   .name { font-family: var(--mono); font-weight: 500; font-size: .95rem; letter-spacing: -.01em; }
-  nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 26px); font-size: .95rem; }
-  nav a { text-decoration: none; color: var(--ink-2); font-weight: 500; }
-  nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
-  .cta { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-family: var(--mono); font-size: .78rem; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: ping 2.2s infinite; }
+  nav { display: flex; align-items: center; gap: clamp(10px, 2.2vw, 24px); font-size: .95rem; }
+  .nl { text-decoration: none; color: var(--ink-2); font-weight: 500; }
+  .nl[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
+  .lang { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-family: var(--mono); font-size: .72rem; }
+  .lang a { padding: 4px 9px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; transition: background .15s, color .15s; }
+  .lang a:hover { color: var(--ink); }
+  .lang a[aria-current='true'] { background: var(--ink); color: var(--paper); }
+  .cta { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-family: var(--mono); font-size: .78rem; text-decoration: none; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: ping 2.2s infinite; }
   @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
-  @media (max-width: 560px) { .name { display: none; } nav { gap: 14px; font-size: .9rem; } }
+  @media (max-width: 720px) { .name { display: none; } .ctat { display: none; } .cta { padding: 9px; } }
+  @media (max-width: 440px) { nav { gap: 10px; font-size: .86rem; } .cta { display: none; } }
 
   footer.site { margin-top: clamp(80px, 12vw, 160px); background: var(--ink); color: var(--paper); }
   footer.site .big { padding: clamp(56px, 8vw, 96px) 0 48px; }
-  footer.site h2 { font-size: clamp(2.2rem, 5.4vw, 4.4rem); max-width: 16ch; }
+  footer.site h2 { font-size: clamp(2.2rem, 5.4vw, 4.4rem); max-width: 17ch; }
   footer.site .lede, footer.site .eyebrow { color: color-mix(in srgb, var(--paper) 70%, transparent); }
   footer.site .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   footer.site .btn { border-color: var(--paper); color: var(--paper); }

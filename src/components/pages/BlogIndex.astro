@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, href, dateFmt, type Lang } from '../../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+const c = {
+  en: {
+    title: 'Writing — Eduardo Fortuny', desc: 'Notes from real fixes: Linux, self-hosting, automation and the products I build.',
+    eyebrow: 'Writing', h1: ['Notes from ', 'real', ' fixes.'], lede: 'Linux, self-hosting, automation and the products I build. Written after the problem is solved, with the commands that solved it.',
+    desk: 'On the desk', draft: 'draft',
+    upcoming: [
+      { t: 'Why a disk says “no space left” with gigabytes free', s: 'btrfs metadata, snapshots, and the command that tells the truth' },
+      { t: 'A black video window that was never the GPU driver', s: 'tracing a rendering bug down to a bundled Qt version' },
+      { t: 'Keeping a self-hosted WhatsApp gateway alive', s: 'sessions stuck on “initializing”, and what actually fixes them' },
+      { t: 'Identifying what plays on a TV without asking', s: 'matching by service, episode name and runtime in MiSalaTV' },
+    ],
+  },
+  es: {
+    title: 'Blog — Eduardo Fortuny', desc: 'Notas de problemas reales: Linux, self-hosting, automatización y los productos que construyo.',
+    eyebrow: 'Blog', h1: ['Notas de problemas ', 'reales', '.'], lede: 'Linux, self-hosting, automatización y los productos que construyo. Escritas cuando el problema ya está resuelto, con los comandos que lo resolvieron.',
+    desk: 'En el escritorio', draft: 'borrador',
+    upcoming: [
+      { t: 'Por qué un disco dice “sin espacio” con gigas libres', s: 'metadatos de btrfs, snapshots y el comando que dice la verdad' },
+      { t: 'Una ventana de video negra que nunca fue culpa del driver', s: 'cómo rastreé un bug de render hasta una versión de Qt empaquetada' },
+      { t: 'Cómo mantener vivo un gateway de WhatsApp propio', s: 'sesiones atoradas en “initializing” y lo que de verdad las arregla' },
+      { t: 'Identificar qué se ve en la tele sin preguntar', s: 'coincidencias por servicio, nombre del episodio y duración en MiSalaTV' },
+    ],
+  },
+}[lang];
+---
+
+<Base title={c.title} description={c.desc}>
+  <section class="wrap top">
+    <p class="eyebrow">{c.eyebrow}</p>
+    <h1>{c.h1[0]}<em>{c.h1[1]}</em>{c.h1[2]}</h1>
+    <p class="lede">{c.lede}</p>
+  </section>
+  <section class="wrap">
+    {posts.length > 0 && (
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            <a href={href(lang, `/blog/${p.slug}/`)}>
+              <span class="mono muted">{dateFmt(lang, p.data.date)}</span>
+              <span><span class="pt">{p.data.title}</span><span class="ps muted">{p.data.description}</span></span>
+              <span class="arr">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <h2 class="sub">{c.desk}</h2>
+    <ul class="posts soon">
+      {c.upcoming.map((u) => (
+        <li><div><span class="mono muted">{c.draft}</span><span><span class="pt">{u.t}</span><span class="ps muted">{u.s}</span></span><span></span></div></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .top { padding-top: clamp(48px, 8vw, 104px); max-width: 980px; margin-left: auto; margin-right: auto; }
+  .top h1 { margin: 16px 0 20px; }
+  .sub { font-size: 1.6rem; margin-top: 56px; }
+  .posts { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid var(--line); }
+  .posts li > * { display: grid; grid-template-columns: 110px 1fr auto; gap: 20px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .pt { display: block; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; letter-spacing: -.01em; }
+  .ps { display: block; margin-top: 4px; font-size: .95rem; }
+  .posts a:hover .pt { color: var(--accent); }
+  .posts .mono { font-size: .76rem; }
+  .soon .pt { color: var(--ink-2); font-weight: 500; }
+  @media (max-width: 600px) { .posts li > * { grid-template-columns: 1fr; gap: 4px; } }
+</style>

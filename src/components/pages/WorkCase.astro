@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import Diagram from '../Diagram.astro';
+import { diagramsFor } from '../../data/diagrams';
+import { getWork, href, type Lang } from '../../i18n';
+import { render } from 'astro:content';
+
+type Entry = Awaited<ReturnType<typeof getWork>>[number];
+interface Props { lang: Lang; entry: Entry; next: Entry }
+const { lang, entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const diagram = diagramsFor(lang)[entry.slug];
+const c = {
+  en: { work: 'Work', product: 'My product', client: 'Client work', role: 'Role', stack: 'Stack', visit: 'Visit', src: 'Source on GitHub', note: 'Client name withheld on purpose. Happy to talk details on a call.', next: 'Next case' },
+  es: { work: 'Proyectos', product: 'Producto propio', client: 'Para cliente', role: 'Mi papel', stack: 'Stack', visit: 'Visitar', src: 'Código en GitHub', note: 'El nombre del cliente se omite a propósito. Con gusto platico los detalles en una llamada.', next: 'Siguiente caso' },
+}[lang];
+---
+
+<Base title={`${d.title} — Eduardo Fortuny`} description={d.summary}>
+  <article class="wrap case">
+    <header class="head">
+      <p class="eyebrow"><a href={href(lang, '/work/')}>{c.work}</a> / <b>{d.kind === 'product' ? c.product : c.client}</b> / {d.years}</p>
+      <div class="title-row">
+        {d.icon && <img src={d.icon} alt="" width="56" height="56" />}
+        <h1>{d.title}</h1>
+      </div>
+      <p class="lede">{d.summary}</p>
+    </header>
+
+    <div class="layout">
+      <aside class="meta">
+        {d.role && <div><span class="k">{c.role}</span><span class="v">{d.role}</span></div>}
+        {d.facts.map((f) => <div><span class="k">{f.k}</span><span class="v">{f.v}</span></div>)}
+        <div><span class="k">{c.stack}</span><ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul></div>
+        {(d.repo || d.site) && (
+          <div class="links">
+            {d.site && <a class="btn primary" href={d.site}>{c.visit} <span class="arr">→</span></a>}
+            {d.repo && <a class="btn" href={d.repo}>{c.src}</a>}
+          </div>
+        )}
+        {d.kind === 'client' && <p class="note mono">{c.note}</p>}
+      </aside>
+
+      <div class="body">
+        <div class="visual">
+          {d.cover ? (
+            <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>{d.title}</span></div><img src={d.cover} alt={d.coverAlt ?? ''} /></div>
+          ) : diagram ? (
+            <Diagram {...diagram} />
+          ) : null}
+        </div>
+        <div class="prose"><Content /></div>
+      </div>
+    </div>
+
+    <a class="next" href={href(lang, `/work/${next.slug}/`)}>
+      <span class="eyebrow">{c.next}</span>
+      <span class="nt">{next.data.title} <span class="arr">→</span></span>
+    </a>
+  </article>
+</Base>
+
+<style>
+  .case { padding-top: clamp(40px, 7vw, 88px); }
+  .head { max-width: 900px; }
+  .head .eyebrow a { text-decoration: none; }
+  .title-row { display: flex; align-items: center; gap: 18px; margin: 18px 0; }
+  .title-row h1 { margin: 0; }
+  .title-row img { border-radius: 14px; }
+  .layout { display: grid; grid-template-columns: 280px 1fr; gap: clamp(28px, 5vw, 64px); margin-top: clamp(32px, 5vw, 56px); align-items: start; }
+  .meta { position: sticky; top: 88px; display: grid; border-top: 2px solid var(--ink); }
+  .meta > div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+  .k { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .v { font-weight: 600; }
+  .meta .links { display: flex; flex-wrap: wrap; gap: 10px; border: 0; padding-top: 18px; }
+  .meta .btn { padding: 10px 16px; font-size: .9rem; }
+  .note { font-size: .74rem; color: var(--muted); margin-top: 14px; }
+  .visual { margin-bottom: 40px; }
+  .frame img { width: 100%; }
+  .prose :global(img) { border-radius: 12px; border: 1px solid var(--line); margin: 1.6em 0; background: var(--card); }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .next { display: grid; gap: 6px; margin-top: clamp(64px, 9vw, 112px); padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .nt { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: -.02em; }
+  .next:hover .nt { color: var(--accent); }
+  .next .arr { display: inline-block; transition: transform .2s; }
+  .next:hover .arr { transform: translateX(8px); }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .meta { position: static; } }
+</style>

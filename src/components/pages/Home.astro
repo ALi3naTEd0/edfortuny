@@ -13,13 +13,13 @@ const products = work.filter((w) => w.data.kind === 'product' && w.slug !== 'mis
 const client = work.filter((w) => w.data.kind === 'client');
 const posts = (await getPosts(lang)).slice(0, 3);
 
-const stack = ['Go', 'Python', 'TypeScript', 'Svelte 5', 'Flutter', 'Astro', 'SQLite', 'Postgres', 'Supabase', 'Stripe', 'Cloudflare Workers', 'D1', 'Durable Objects', 'Vercel', 'GitHub Actions', 'Podman', 'n8n', 'Claude', 'Arch Linux'];
+const stack = ['Go', 'Python', 'TypeScript', 'Svelte 5', 'Flutter', 'Astro', 'SQLite', 'Postgres', 'Supabase', 'Stripe', 'Cloudflare Workers', 'D1', 'Durable Objects', 'Vercel', 'GitHub Actions', 'Podman', 'n8n', 'Claude', 'Windows', 'Linux', 'Google Workspace'];
 
 const copy = {
   en: {
     eyebrow: 'Independent IT & software consultant — Mérida, MX',
     h1: ['Software that does the ', 'busywork', ', built end to end.'],
-    lede: "I'm Eduardo Fortuny. I design, build and run the whole thing: Go and Python services, Svelte and Flutter front ends, Cloudflare infrastructure, CI/CD and AI automation. Then I hand it over so it's simple to use.",
+    lede: "I'm Eduardo Fortuny. I design, build and run the whole thing: Go and Python services, Svelte and Flutter front ends, Cloudflare infrastructure, CI/CD and AI automation, plus day-to-day Windows and Linux administration and support. Then I hand it over so it's simple to use.",
     seeWork: 'See the work', whatFor: 'What I can do for you',
     term: { location: 'location', time: 'local time', building: 'building', studying: 'studying', driver: 'daily driver', open: 'open to', beta: 'public beta', study: 'Software Engineering, Hybridge', openTo: 'client projects · the right remote role', work: '· working hours', later: '· replies next morning' },
     stackLabel: 'Technologies I use',
@@ -33,7 +33,9 @@ const copy = {
       { t: 'Custom web platforms', d: 'Accounts, recurring billing and transactional email, without card data ever touching your servers.', s: 'Vercel · Supabase · Stripe · Cloudflare' },
       { t: 'Operations apps', d: 'Tools your field and office teams actually open: batches, stock, reports. They export to Excel and keep working offline.', s: 'Python · Flet · Flutter' },
       { t: 'Automation & AI', d: 'The right message on WhatsApp at the right time, and AI agents that know your context instead of a blank chat.', s: 'n8n · Podman · Claude' },
-      { t: 'IT operations', d: 'ERP operations, Google Workspace, Linux servers, and rolling out tools like Asana or respond.io so people actually use them.', s: 'Workspace · Linux · Asana · respond.io' },
+      { t: 'DevOps', d: 'Automated builds, tests and deploys on every change, containers, and installers for Windows, macOS and Linux tested before each release.', s: 'GitHub Actions · Podman · Cloudflare · Vercel' },
+      { t: 'SysAdmin & support', d: 'Windows computers, Linux servers, users, backups and updates, with remote support so your team keeps working.', s: 'Windows · Linux · Workspace · remote support' },
+      { t: 'IT operations', d: 'ERP operations, Google Workspace, and rolling out tools like Asana or respond.io so people actually use them.', s: 'ERP · Workspace · Asana · respond.io' },
     ],
     mt: ['Method', 'How I ', 'work', '3 steps'],
     steps: [
@@ -48,7 +50,7 @@ const copy = {
   es: {
     eyebrow: 'Consultor independiente de TI y software — Mérida, MX',
     h1: ['Software que hace el ', 'trabajo tedioso', ', de principio a fin.'],
-    lede: 'Soy Eduardo Fortuny. Diseño, construyo y opero todo el sistema: servicios en Go y Python, interfaces en Svelte y Flutter, infraestructura en Cloudflare, CI/CD y automatización con IA. Y te lo entrego listo para que sea fácil de usar.',
+    lede: 'Soy Eduardo Fortuny. Diseño, construyo y opero todo el sistema: servicios en Go y Python, interfaces en Svelte y Flutter, infraestructura en Cloudflare, CI/CD y automatización con IA, además de la administración y el soporte diario de equipos Windows y servidores Linux. Y te lo entrego listo para que sea fácil de usar.',
     seeWork: 'Ver proyectos', whatFor: 'Qué puedo hacer por ti',
     term: { location: 'ubicación', time: 'hora local', building: 'construyendo', studying: 'estudiando', driver: 'uso diario', open: 'abierto a', beta: 'beta pública', study: 'Ing. de Software, Hybridge', openTo: 'proyectos con clientes · el empleo remoto adecuado', work: '· en horario', later: '· respondo mañana' },
     stackLabel: 'Tecnologías que uso',
@@ -62,7 +64,9 @@ const copy = {
       { t: 'Plataformas web a la medida', d: 'Cuentas, cobros recurrentes y correos automáticos, sin que los datos de tarjeta toquen nunca tus servidores.', s: 'Vercel · Supabase · Stripe · Cloudflare' },
       { t: 'Apps de operación', d: 'Herramientas que tu equipo de campo y de oficina sí abre: lotes, inventario, reportes. Exportan a Excel y funcionan sin internet.', s: 'Python · Flet · Flutter' },
       { t: 'Automatización e IA', d: 'El mensaje correcto por WhatsApp en el momento correcto, y agentes de IA que conocen tu contexto en lugar de un chat en blanco.', s: 'n8n · Podman · Claude' },
-      { t: 'Operación de TI', d: 'Operación de ERP, Google Workspace, servidores Linux, e implementación de herramientas como Asana o respond.io para que la gente sí las use.', s: 'Workspace · Linux · Asana · respond.io' },
+      { t: 'DevOps', d: 'Compilación, pruebas y despliegue automáticos en cada cambio, contenedores, e instaladores para Windows, macOS y Linux probados antes de cada versión.', s: 'GitHub Actions · Podman · Cloudflare · Vercel' },
+      { t: 'SysAdmin y soporte', d: 'Equipos Windows, servidores Linux, usuarios, respaldos y actualizaciones, con soporte remoto para que tu equipo no se detenga.', s: 'Windows · Linux · Workspace · soporte remoto' },
+      { t: 'Operación de TI', d: 'Operación de ERP, Google Workspace, e implementación de herramientas como Asana o respond.io para que la gente sí las use.', s: 'ERP · Workspace · Asana · respond.io' },
     ],
     mt: ['Método', 'Cómo ', 'trabajo', '3 pasos'],
     steps: [

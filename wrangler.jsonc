@@ -2,6 +2,7 @@
   // Static site: Cloudflare serves the files in dist/ directly, no server code.
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "edfortuny",
+  "account_id": "a66a055cf58c55ae00ef834c253bc173",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",

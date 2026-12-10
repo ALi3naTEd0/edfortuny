@@ -18,7 +18,8 @@ const c = {
 ---
 
 <Base title={`${d.title} — Eduardo Fortuny`} description={d.summary}>
-  <article class="wrap case">
+  <article class="case">
+   <div class="band t-dark hero-band"><div class="wrap">
     <header class="head">
       <p class="eyebrow"><a href={href(lang, '/work/')}>{c.work}</a> / <b>{d.kind === 'product' ? c.product : c.client}</b> / {d.years}</p>
       <div class="title-row">
@@ -27,7 +28,16 @@ const c = {
       </div>
       <p class="lede">{d.summary}</p>
     </header>
+      <div class="visual">
+          {d.cover ? (
+            <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>{d.title}</span></div><img src={d.cover} alt={d.coverAlt ?? ''} /></div>
+          ) : diagram ? (
+            <Diagram {...diagram} />
+          ) : null}
+        </div>
+   </div></div>
 
+   <div class="band t-light"><div class="wrap">
     <div class="layout">
       <aside class="meta">
         {d.role && <div><span class="k">{c.role}</span><span class="v">{d.role}</span></div>}
@@ -43,32 +53,29 @@ const c = {
       </aside>
 
       <div class="body">
-        <div class="visual">
-          {d.cover ? (
-            <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>{d.title}</span></div><img src={d.cover} alt={d.coverAlt ?? ''} /></div>
-          ) : diagram ? (
-            <Diagram {...diagram} />
-          ) : null}
-        </div>
         <div class="prose"><Content /></div>
       </div>
     </div>
 
-    <a class="next" href={href(lang, `/work/${next.slug}/`)}>
-      <span class="eyebrow">{c.next}</span>
-      <span class="nt">{next.data.title} <span class="arr">→</span></span>
+   </div></div>
+
+    <a class="next band t-lime" href={href(lang, `/work/${next.slug}/`)}>
+      <span class="wrap">
+        <span class="eyebrow">{c.next}</span>
+        <span class="nt">{next.data.title} <span class="arr">→</span></span>
+      </span>
     </a>
   </article>
 </Base>
 
 <style>
-  .case { padding-top: clamp(40px, 7vw, 88px); }
+  .hero-band .visual { margin: clamp(32px, 5vw, 56px) 0 0; }
   .head { max-width: 900px; }
   .head .eyebrow a { text-decoration: none; }
   .title-row { display: flex; align-items: center; gap: 18px; margin: 18px 0; }
   .title-row h1 { margin: 0; }
   .title-row img { border-radius: 14px; }
-  .layout { display: grid; grid-template-columns: 280px 1fr; gap: clamp(28px, 5vw, 64px); margin-top: clamp(32px, 5vw, 56px); align-items: start; }
+  .layout { display: grid; grid-template-columns: 280px 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
   .meta { position: sticky; top: 88px; display: grid; border-top: 2px solid var(--ink); }
   .meta > div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
   .k { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -76,13 +83,13 @@ const c = {
   .meta .links { display: flex; flex-wrap: wrap; gap: 10px; border: 0; padding-top: 18px; }
   .meta .btn { padding: 10px 16px; font-size: .9rem; }
   .note { font-size: .74rem; color: var(--muted); margin-top: 14px; }
-  .visual { margin-bottom: 40px; }
   .frame img { width: 100%; }
   .prose :global(img) { border-radius: 12px; border: 1px solid var(--line); margin: 1.6em 0; background: var(--card); }
   .prose :global(h2:first-child) { margin-top: 0; }
-  .next { display: grid; gap: 6px; margin-top: clamp(64px, 9vw, 112px); padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .next { display: block; text-decoration: none; color: var(--ink); }
+  .next .wrap { display: grid; gap: 6px; }
   .nt { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: -.02em; }
-  .next:hover .nt { color: var(--accent); }
+  .next:hover { color: var(--ink); }
   .next .arr { display: inline-block; transition: transform .2s; }
   .next:hover .arr { transform: translateX(8px); }
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .meta { position: static; } }

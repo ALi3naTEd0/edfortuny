@@ -62,7 +62,7 @@ const esPath = lang === 'es' ? path : alt.path;
     <main id="main">
       <slot />
     </main>
-    <footer class="site">
+    <footer class="site band t-light">
       <div class="wrap">
         <div class="big">
           <p class="eyebrow">{t.footEyebrow}</p>
@@ -99,11 +99,11 @@ const esPath = lang === 'es' ? path : alt.path;
   header.site { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--paper) 82%, transparent); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
   .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-  .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--ink); color: var(--accent); font: italic 700 1.1rem/1 var(--serif); }
+  .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--ink); color: var(--lime); font: italic 700 1.1rem/1 var(--serif); }
   .name { font-family: var(--mono); font-weight: 500; font-size: .95rem; letter-spacing: -.01em; }
   nav { display: flex; align-items: center; gap: clamp(10px, 2.2vw, 24px); font-size: .95rem; }
   .nl { text-decoration: none; color: var(--ink-2); font-weight: 500; }
-  .nl[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
+  .nl[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
   .lang { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-family: var(--mono); font-size: .72rem; }
   .lang a { padding: 4px 9px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; transition: background .15s, color .15s; }
   .lang a:hover { color: var(--ink); }
@@ -114,14 +114,10 @@ const esPath = lang === 'es' ? path : alt.path;
   @media (max-width: 720px) { .name { display: none; } .ctat { display: none; } .cta { padding: 9px; } }
   @media (max-width: 440px) { nav { gap: 10px; font-size: .86rem; } .cta { display: none; } }
 
-  footer.site { margin-top: clamp(80px, 12vw, 160px); background: var(--ink); color: var(--paper); }
-  footer.site .big { padding: clamp(56px, 8vw, 96px) 0 48px; }
-  footer.site h2 { font-size: clamp(2.2rem, 5.4vw, 4.4rem); max-width: 17ch; }
-  footer.site .lede, footer.site .eyebrow { color: color-mix(in srgb, var(--paper) 70%, transparent); }
+  footer.site { padding: 0; border-top: 1px solid var(--line); }
+  footer.site .big { padding: clamp(64px, 9vw, 112px) 0 56px; }
+  footer.site h2 { font-size: clamp(2.2rem, 5.4vw, 4.6rem); max-width: 17ch; }
   footer.site .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  footer.site .btn { border-color: var(--paper); color: var(--paper); }
-  footer.site .btn.primary { background: var(--paper); color: var(--ink); }
-  footer.site .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 20px 0 28px; border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); font-size: .85rem; color: color-mix(in srgb, var(--paper) 60%, transparent); }
+  .fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 20px 0 28px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   .fine .mono { font-size: .75rem; }
 </style>

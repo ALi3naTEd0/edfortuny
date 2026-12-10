@@ -15,13 +15,13 @@ const c = {
 ---
 
 <Base title={c.title} description={c.desc}>
-  <section class="wrap top">
+  <section class="band t-dark"><div class="wrap top">
     <p class="eyebrow">{c.eyebrow}</p>
     <h1>{c.h1[0]}<em>{c.h1[1]}</em>{c.h1[2]}</h1>
     <p class="lede">{c.lede}</p>
-  </section>
+  </div></section>
 
-  <section class="wrap list">
+  <section class="band t-light"><div class="wrap list">
     {work.map((w, i) => (
       <a class="row reveal" href={href(lang, `/work/${w.slug}/`)}>
         <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
@@ -36,13 +36,12 @@ const c = {
         </div>
       </a>
     ))}
-  </section>
+  </div></section>
 </Base>
 
 <style>
-  .top { padding-top: clamp(48px, 8vw, 104px); max-width: 980px; margin-left: auto; margin-right: auto; }
+  .top { max-width: 980px; margin-left: auto; margin-right: auto; }
   .top h1 { margin: 16px 0 20px; }
-  .list { margin-top: clamp(40px, 6vw, 72px); }
   .row { display: grid; grid-template-columns: 60px 1fr 380px; gap: 28px; align-items: center; padding: 32px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
   .row:last-child { border-bottom: 1px solid var(--line); }
   .row:hover { color: var(--ink); }

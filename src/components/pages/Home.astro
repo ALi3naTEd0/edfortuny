@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Diagram from '../Diagram.astro';
 import { diagramsFor } from '../../data/diagrams';
 import { getWork, getPosts, href, dateFmt, type Lang } from '../../i18n';
+import * as si from 'simple-icons';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,7 +14,16 @@ const products = work.filter((w) => w.data.kind === 'product' && w.slug !== 'mis
 const client = work.filter((w) => w.data.kind === 'client');
 const posts = (await getPosts(lang)).slice(0, 3);
 
-const stack = ['Go', 'Python', 'TypeScript', 'Svelte 5', 'Flutter', 'Astro', 'SQLite', 'Postgres', 'Supabase', 'Stripe', 'Cloudflare Workers', 'D1', 'Durable Objects', 'Vercel', 'GitHub Actions', 'Podman', 'n8n', 'Claude', 'Windows', 'Linux', 'Google Workspace'];
+// Tools I actually use. Logos from Simple Icons (CC0); Windows has no icon there, so it gets a plain four-pane glyph.
+const windowsPath = 'M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z';
+const stack: { name: string; path: string }[] = [
+  ['Claude', si.siClaude], ['Go', si.siGo], ['Python', si.siPython], ['TypeScript', si.siTypescript],
+  ['Svelte', si.siSvelte], ['Flutter', si.siFlutter], ['Astro', si.siAstro], ['SQLite', si.siSqlite],
+  ['Postgres', si.siPostgresql], ['Supabase', si.siSupabase], ['Stripe', si.siStripe], ['Mercado Pago', si.siMercadopago],
+  ['Cloudflare', si.siCloudflare], ['Vercel', si.siVercel], ['GitHub Actions', si.siGithubactions],
+  ['Podman', si.siPodman], ['n8n', 'text'], ['Windows', null], ['Linux', si.siLinux],
+  ['Google Workspace', si.siGoogle],
+].map(([name, icon]: any) => ({ name, path: icon === 'text' ? '' : icon ? icon.path : windowsPath, logoOnly: name === 'Go' }));
 
 const copy = {
   en: {
@@ -109,7 +119,11 @@ const copy = {
 
   <div class="marquee t-lime" aria-label={copy.stackLabel}>
     <div class="track">
-      {[...stack, ...stack].map((s, i) => <span aria-hidden={i >= stack.length ? 'true' : undefined}>{s}</span>)}
+      {[...stack, ...stack].map((s, i) => (
+        <span class:list={["tool", { wide: s.logoOnly }]} aria-hidden={i >= stack.length ? 'true' : undefined}>
+          {s.path && <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>}{s.logoOnly ? <span class="sr">{s.name}</span> : s.name}
+        </span>
+      ))}
     </div>
   </div>
 
@@ -268,9 +282,11 @@ const copy = {
   @media (max-width: 480px) { .term dl div { grid-template-columns: 96px 1fr; } }
 
   .marquee { border-block: 1px solid var(--ink); background: var(--paper); color: var(--ink); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .track { display: flex; gap: 42px; width: max-content; padding: 16px 0; animation: scroll 48s linear infinite; }
-  .track span { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--ink); white-space: nowrap; }
-  .track span::after { content: '✦'; font-style: normal; font-size: .8rem; color: var(--ink); margin-left: 42px; }
+  .track { display: flex; gap: 48px; width: max-content; padding: 20px 0; animation: scroll 60s linear infinite; }
+  .tool { display: inline-flex; align-items: center; gap: 12px; font-family: var(--sans); font-weight: 600; font-size: 1.15rem; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+  .tool svg { flex: none; }
+  .tool.wide svg { width: 52px; height: 52px; margin: -13px 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .marquee:hover .track { animation-play-state: paused; }
   @keyframes scroll { to { transform: translateX(-50%); } }
 

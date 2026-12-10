@@ -4,7 +4,7 @@ summary: Cuentas, cinco niveles de membresía con cobro mensual, cambios de plan
 kind: client
 years: "2026"
 order: 4
-stack: [Vercel, Supabase, Stripe, Cloudflare, Resend]
+stack: [Next.js, Vercel, Supabase, Stripe, Cloudflare, Resend]
 role: "Arquitectura y desarrollo completo"
 facts:
   - { k: "Niveles", v: "5, con cobro mensual" }

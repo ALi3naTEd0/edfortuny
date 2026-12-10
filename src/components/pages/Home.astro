@@ -18,10 +18,10 @@ const posts = (await getPosts(lang)).slice(0, 3);
 const windowsPath = 'M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z';
 const stack: { name: string; path: string }[] = [
   ['Claude', si.siClaude], ['Go', si.siGo], ['Python', si.siPython], ['TypeScript', si.siTypescript],
-  ['Svelte', si.siSvelte], ['Flutter', si.siFlutter], ['Astro', si.siAstro], ['SQLite', si.siSqlite],
-  ['Postgres', si.siPostgresql], ['Supabase', si.siSupabase], ['Stripe', si.siStripe], ['Mercado Pago', si.siMercadopago],
+  ['Svelte', si.siSvelte], ['Flutter', si.siFlutter], ['Next.js', si.siNextdotjs], ['Astro', si.siAstro], ['SQLite', si.siSqlite],
+  ['Postgres', si.siPostgresql], ['Supabase', si.siSupabase], ['Stripe', si.siStripe], ['Mercado Pago', si.siMercadopago], ['Resend', si.siResend],
   ['Cloudflare', si.siCloudflare], ['Vercel', si.siVercel], ['GitHub Actions', si.siGithubactions],
-  ['Podman', si.siPodman], ['n8n', 'text'], ['Windows', null], ['Linux', si.siLinux],
+  ['Podman', si.siPodman], ['n8n', 'text'], ['WhatsApp', si.siWhatsapp], ['Asana', si.siAsana], ['Windows', null], ['Linux', si.siLinux],
   ['Google Workspace', si.siGoogle],
 ].map(([name, icon]: any) => ({ name, path: icon === 'text' ? '' : icon ? icon.path : windowsPath, logoOnly: name === 'Go' }));
 

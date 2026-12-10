@@ -10,7 +10,10 @@ Spanish at `/`, English at `/en/`. Static site built with [Astro](https://astro.
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # static output in dist/
+npx wrangler deploy   # publish dist/ to Cloudflare (static assets, no server code)
 ```
+
+Live at https://edfortuny.edfortuny-66a.workers.dev until the custom domain is connected.
 
 ## Content
 

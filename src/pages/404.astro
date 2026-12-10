@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="404 — Eduardo Fortuny" description="Página no encontrada / Page not found">
+  <section class="wrap nf">
+    <p class="eyebrow">Error 404</p>
+    <h1>Esta página <em>no existe</em>.</h1>
+    <p class="lede">Quizá se movió o el enlace está mal escrito. <span lang="en" class="muted">This page doesn't exist.</span></p>
+    <p class="actions">
+      <a class="btn primary" href="/">Ir al inicio <span class="arr">→</span></a>
+      <a class="btn" href="/en/" lang="en">Go to the English site</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .nf { padding-top: clamp(64px, 12vw, 160px); max-width: 860px; }
+  .nf h1 { margin: 16px 0 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+</style>

@@ -1,43 +1,20 @@
-# Astro Starter Kit: Minimal
+# edfortuny
 
-```sh
-npm create astro@latest -- --template minimal
+Personal site and portfolio of Eduardo Fortuny, independent IT & software consultant in Mérida, Mexico.
+
+Spanish at `/`, English at `/en/`. Static site built with [Astro](https://astro.build): no JavaScript frameworks, no trackers, self-hosted fonts.
+
+## Develop
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static output in dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Content
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Case studies: `src/content/work/{es,en}/*.md` (same file name in both languages).
+- Blog posts: `src/content/blog/{es,en}/*.md`.
+- Architecture diagrams: `src/data/diagrams.ts` (Spanish labels in the same file).
+- UI strings: `src/i18n/index.ts`.

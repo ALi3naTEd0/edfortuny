@@ -3,9 +3,9 @@ import BlogPost from '../../../components/pages/BlogPost.astro';
 import { getPosts } from '../../../i18n';
 
 export async function getStaticPaths() {
-  const posts = await getPosts('es');
+  const posts = await getPosts('en');
   return posts.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
 }
 const { entry } = Astro.props;
 ---
-<BlogPost lang="es" entry={entry} />
+<BlogPost lang="en" entry={entry} />

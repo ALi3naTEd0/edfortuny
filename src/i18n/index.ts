@@ -3,16 +3,19 @@ import { getCollection } from 'astro:content';
 export type Lang = 'en' | 'es';
 export const langs: Lang[] = ['en', 'es'];
 
-/** Prefix a site path with the language (English lives at the root). */
-export const href = (lang: Lang, path: string) => (lang === 'en' ? path : `/es${path === '/' ? '/' : path}`);
+/** Default language: Spanish lives at the root, English under /en/. */
+export const defaultLang: Lang = 'es';
+
+/** Prefix a site path with the language. */
+export const href = (lang: Lang, path: string) => (lang === defaultLang ? path : `/en${path}`);
+
+export const langOf = (pathname: string): Lang => (pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'es');
 
 /** The same page in the other language. */
 export function alternate(pathname: string): { lang: Lang; path: string } {
-  if (pathname === '/es' || pathname.startsWith('/es/')) return { lang: 'en', path: pathname.replace(/^\/es/, '') || '/' };
-  return { lang: 'es', path: `/es${pathname}` };
+  if (langOf(pathname) === 'en') return { lang: 'es', path: pathname.replace(/^\/en/, '') || '/' };
+  return { lang: 'en', path: `/en${pathname}` };
 }
-
-export const langOf = (pathname: string): Lang => (pathname === '/es' || pathname.startsWith('/es/') ? 'es' : 'en');
 
 const slugOf = (id: string) => id.split('/').slice(1).join('/');
 

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={`${entry.data.title} — Eduardo Fortuny`} description={entry.data.description}>
+  <p class="eyebrow"><a href="/blog/">Blog</a> · {entry.data.date.toISOString().slice(0, 10)}</p>
+  <h1>{entry.data.title}</h1>
+  <article class="prose"><Content /></article>
+</Base>

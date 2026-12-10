@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work');
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Base title={`${d.title} — Eduardo Fortuny`} description={d.summary}>
+  <p class="eyebrow"><a href="/work/">Work</a> · {d.kind === 'product' ? 'My product' : 'Client work'} · {d.years}</p>
+  <h1>{d.title}</h1>
+  <p class="lede muted prose">{d.summary}</p>
+  <ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul>
+  {(d.repo || d.site) && (
+    <p class="links">
+      {d.site && <a href={d.site}>Website</a>}
+      {d.repo && <a href={d.repo}>Source on GitHub</a>}
+    </p>
+  )}
+  <article class="prose"><Content /></article>
+</Base>
+
+<style>
+  .lede { font-size: 1.12rem; }
+  .links { display: flex; gap: 18px; margin-top: 16px; }
+  article { margin-top: 28px; }
+</style>

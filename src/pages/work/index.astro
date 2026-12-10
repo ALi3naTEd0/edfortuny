@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getCollection } from 'astro:content';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const products = work.filter((w) => w.data.kind === 'product');
+const client = work.filter((w) => w.data.kind === 'client');
+---
+
+<Base title="Work — Eduardo Fortuny" description="Products I build and the kind of work I do for clients.">
+  <h1>Work</h1>
+  <p class="muted prose">Products I design, build and ship on my own, and the kind of work I do for clients. Client projects are described by what was built, without naming the client.</p>
+  <h2>My products</h2>
+  <div class="grid">{products.map((w) => <WorkCard slug={w.id} {...w.data} />)}</div>
+  <h2>Client work</h2>
+  <div class="grid">{client.map((w) => <WorkCard slug={w.id} {...w.data} />)}</div>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+</style>

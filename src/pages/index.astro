@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { getCollection } from 'astro:content';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const services = [
+  { t: 'Custom web platforms', d: 'Accounts, recurring payments and transactional email, on Vercel, Supabase, Stripe and Cloudflare.' },
+  { t: 'Operations apps', d: 'Cross-platform tools for field and office teams, with exports to Excel and PDF and offline-friendly sync.' },
+  { t: 'Automation & AI', d: 'Self-hosted n8n workflows, WhatsApp alerts and multi-agent AI setups that fit how your team already works.' },
+  { t: 'IT operations', d: 'ERP operations, Google Workspace administration, Linux servers, and rollouts of tools like Asana and respond.io.' },
+];
+---
+
+<Base>
+  <section class="hero">
+    <p class="eyebrow">Independent IT & software consultant · Mérida, Mexico</p>
+    <h1>I build and ship software end to end, and automate the boring parts.</h1>
+    <p class="lede">
+      Go and Python services, Svelte and Flutter front ends, Cloudflare infrastructure, CI/CD with GitHub Actions and
+      AI-driven automation. I also study Software Engineering at Hybridge Education and run Arch Linux every day.
+    </p>
+    <p class="cta">
+      <a class="btn" href="/work/">See my work</a>
+      <a href="https://www.linkedin.com/in/eduardo-antonio-fortuny-ruvalcaba-a7296391/">Get in touch on LinkedIn</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>What I do for clients</h2>
+    <div class="grid services">
+      {services.map((s) => (
+        <div class="svc">
+          <h3>{s.t}</h3>
+          <p class="muted">{s.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected work</h2>
+    <div class="grid">
+      {work.map((w) => <WorkCard slug={w.id} {...w.data} />)}
+    </div>
+  </section>
+
+  <section>
+    <h2>Writing</h2>
+    {posts.length ? (
+      <ul class="posts">
+        {posts.map((p) => (
+          <li><a href={`/blog/${p.id}/`}>{p.data.title}</a> <span class="muted">· {p.data.date.toISOString().slice(0, 10)}</span></li>
+        ))}
+      </ul>
+    ) : (
+      <p class="muted">Notes from real fixes (Linux, NVIDIA, self-hosting, automation) are on the way.</p>
+    )}
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 24px 0 8px; max-width: 760px; }
+  .lede { font-size: 1.12rem; color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 24px; }
+  .btn { background: var(--accent); color: var(--bg); padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .svc { padding: 18px 0; border-top: 2px solid var(--accent); }
+  .svc p { margin: 0; font-size: .95rem; }
+  .posts { padding-left: 1.1em; }
+</style>

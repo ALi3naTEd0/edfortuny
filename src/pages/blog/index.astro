@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="Blog — Eduardo Fortuny" description="Notes from real fixes: Linux, self-hosting, automation and the products I build.">
+  <h1>Blog</h1>
+  <p class="muted prose">Notes from real fixes: Linux, self-hosting, automation and the products I build.</p>
+  {posts.length ? (
+    <ul class="posts">
+      {posts.map((p) => (
+        <li>
+          <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+          <span class="muted"> · {p.data.date.toISOString().slice(0, 10)}</span>
+          <p class="muted">{p.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>The first posts are being written.</p>
+  )}
+</Base>
+
+<style>
+  .posts { list-style: none; padding: 0; }
+  .posts li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .posts p { margin: 4px 0 0; }
+</style>

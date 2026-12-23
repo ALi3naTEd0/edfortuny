@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Diagram from '../Diagram.astro';
+import TechList from '../TechList.astro';
 import { diagramsFor } from '../../data/diagrams';
 import { getWork, href, type Lang } from '../../i18n';
 
@@ -29,7 +30,8 @@ const c = {
           <span class="eyebrow">{w.data.kind === 'product' ? c.product : c.client} · {w.data.years}</span>
           <h2>{w.data.title}</h2>
           <p class="muted">{w.data.summary}</p>
-          <ul class="tags">{w.data.stack.slice(0, 5).map((s) => <li>{s}</li>)}</ul>
+          <TechList lang items={w.data.languages} />
+          <TechList items={w.data.stack.slice(0, 5)} />
         </div>
         <div class="vis">
           {w.data.cover ? <img src={w.data.cover} alt="" loading="lazy" /> : diagrams[w.slug] ? <Diagram compact {...diagrams[w.slug]} /> : null}

@@ -1,0 +1,27 @@
+---
+// Technology names with their logo. "lang" marks the programming languages, shown stronger than the rest of the stack.
+import { iconOf } from '../data/tech';
+interface Props { items: string[]; lang?: boolean; label?: string }
+const { items, lang = false, label } = Astro.props;
+---
+
+{items.length > 0 && (
+  <ul class:list={['tags', 'tech', { langs: lang }]} aria-label={label}>
+    {items.map((name) => {
+      const path = iconOf(name);
+      // Go's logo is the word itself, so the name stays for screen readers only.
+      const wordmark = name === 'Go';
+      return <li class:list={{ wordmark }}>{path && <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={path} /></svg>}{wordmark ? <span class="sr">{name}</span> : name}</li>;
+    })}
+  </ul>
+)}
+
+<style>
+  .tech li { display: inline-flex; align-items: center; gap: 6px; }
+  .tech svg { width: 13px; height: 13px; flex: none; }
+  .langs { gap: 8px 16px; margin-bottom: 12px; }
+  .langs li { padding: 0; border: 0; background: none; gap: 8px; font-family: var(--sans); font-weight: 600; font-size: .95rem; color: var(--ink); }
+  .langs svg { width: 20px; height: 20px; }
+  .langs .wordmark svg { width: 40px; height: 40px; margin: -10px 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

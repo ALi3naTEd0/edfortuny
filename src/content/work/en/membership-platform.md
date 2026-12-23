@@ -4,7 +4,8 @@ summary: Accounts, eight membership tiers billed monthly, instant plan changes a
 kind: client
 years: "2026"
 order: 4
-stack: [Next.js, Vercel, Supabase, Mercado Pago, Stripe, Cloudflare, Resend]
+languages: [TypeScript]
+stack: [Next.js, React, Supabase, PostgreSQL, Mercado Pago, MCP, Tailwind CSS, Vercel, Cloudflare, Resend, Stripe]
 role: "Architecture and full build"
 facts:
   - { k: "Tiers", v: "8, billed monthly" }
@@ -19,10 +20,13 @@ Members had to sign up, choose a tier, pay every month and manage their membersh
 ## What I built
 
 - Accounts with email verification and password recovery.
-- Eight tiers with automatic monthly billing through Mercado Pago, and instant upgrades or downgrades: an upgrade charges the difference between plans and the billing date stays the same.
+- Eight tiers with automatic monthly billing through Mercado Pago, and instant upgrades or downgrades: an upgrade charges the difference between plans and the billing date stays the same; a downgrade lowers the charge from the next payment.
+- An online membership turns on only when the charge is approved, and each plan-change payment counts once. A daily job reconciles subscriptions.
 - A member dashboard with the current plan, billing history and cancellation.
-- Identity document upload from the member's profile.
-- Transactional email (confirmations, receipts, notices) from the club's own domain.
+- Identity document upload from the member's profile, and a signed registration in PDF.
+- A board panel: members, events with QR check-in, and a warning when a payment was not applied.
+- A read-only MCP connector: the board asks Claude about memberships and payments, with admin-only access and a log of every query.
+- Account confirmation and recovery email from the club's own domain.
 
 ## Architecture
 

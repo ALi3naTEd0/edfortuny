@@ -8,6 +8,7 @@ const work = defineCollection({
     summary: z.string(),
     kind: z.enum(['product', 'client']),
     years: z.string(),
+    languages: z.array(z.string()).default([]),
     stack: z.array(z.string()),
     order: z.number(),
     repo: z.string().url().optional(),

@@ -4,7 +4,8 @@ summary: Cross-platform tools to register crop batches and track product in and 
 kind: client
 years: "2025–2026"
 order: 5
-stack: [Python, Flet, Tkinter, pandas, matplotlib, GitHub API, Asana]
+languages: [Python]
+stack: [Flet, Tkinter, pandas, matplotlib, GitHub API, GitHub Actions, Asana]
 role: "Apps, sync design, Asana rollout"
 facts:
   - { k: "Platforms", v: "Desktop · web · Android" }

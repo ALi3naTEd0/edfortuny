@@ -4,7 +4,8 @@ summary: Herramientas multiplataforma para registrar lotes de cultivo y controla
 kind: client
 years: "2025–2026"
 order: 5
-stack: [Python, Flet, Tkinter, pandas, matplotlib, GitHub API, Asana]
+languages: [Python]
+stack: [Flet, Tkinter, pandas, matplotlib, GitHub API, GitHub Actions, Asana]
 role: "Apps, diseño de la sincronización, implementación de Asana"
 facts:
   - { k: "Plataformas", v: "Escritorio · web · Android" }

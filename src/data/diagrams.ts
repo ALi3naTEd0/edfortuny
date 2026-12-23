@@ -9,8 +9,8 @@ const base: Record<string, D> = {
     nodes: [
       { id: 'm', x: 10, y: 136, w: 130, label: 'Member', sub: 'any device' },
       { id: 'cf', x: 180, y: 136, w: 130, label: 'Cloudflare', sub: 'DNS · edge', kind: 'ext' },
-      { id: 'app', x: 350, y: 126, w: 170, h: 78, label: 'Web app', sub: 'Vercel', kind: 'hub' },
-      { id: 'sb', x: 590, y: 18, w: 180, label: 'Supabase', sub: 'auth · row-level isolation', kind: 'ext' },
+      { id: 'app', x: 350, y: 126, w: 170, h: 78, label: 'Web app', sub: 'Next.js · Vercel', kind: 'hub' },
+      { id: 'sb', x: 590, y: 18, w: 180, label: 'Supabase', sub: 'auth · row isolation', kind: 'ext' },
       { id: 'st', x: 590, y: 136, w: 180, label: 'Mercado Pago', sub: '8 tiers · monthly', kind: 'ext' },
       { id: 'rs', x: 590, y: 254, w: 180, label: 'Resend', sub: 'mail from club domain', kind: 'ext' },
     ],
@@ -18,7 +18,7 @@ const base: Record<string, D> = {
       { from: 'm', to: 'cf' }, { from: 'cf', to: 'app' },
       { from: 'app', to: 'sb', label: 'accounts' },
       { from: 'app', to: 'st', label: 'billing', dashed: true },
-      { from: 'app', to: 'rs', label: 'receipts' },
+      { from: 'app', to: 'rs', label: 'account mail' },
     ],
   },
   'farm-operations': {
@@ -74,9 +74,9 @@ const es: Record<string, string> = {
   'Automation and AI: n8n pulls from business tools and delivers WhatsApp alerts; an orchestrator routes requests to specialist agents with a shared profile.':
     'Automatización e IA: n8n toma datos de las herramientas del negocio y manda avisos por WhatsApp; un orquestador reparte cada petición entre agentes especialistas con un perfil compartido.',
   // nodes and edges
-  Member: 'Socio', 'any device': 'cualquier dispositivo', 'Web app': 'App web',
-  'auth · row-level isolation': 'auth · aislamiento por fila', '8 tiers · monthly': '8 niveles · mensual',
-  'mail from club domain': 'correo del dominio del club', accounts: 'cuentas', billing: 'cobros', receipts: 'recibos',
+  Member: 'Socio', 'any device': 'web y celular', 'Web app': 'App web',
+  'auth · row isolation': 'auth · datos aislados', '8 tiers · monthly': '8 niveles · mensual',
+  'mail from club domain': 'correo del club', accounts: 'cuentas', billing: 'cobros', 'account mail': 'correo',
   'Field + office': 'Campo + oficina', 'Batch control': 'Control de lotes', 'In/out log': 'Entradas y salidas',
   Exports: 'Exportaciones', 'Local cache': 'Caché local', 'works offline': 'funciona sin red',
   'Shared file': 'Archivo compartido', 'Auto backups': 'Respaldos', 'every sync': 'en cada sync',

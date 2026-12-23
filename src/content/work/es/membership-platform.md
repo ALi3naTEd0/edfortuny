@@ -4,7 +4,8 @@ summary: Cuentas, ocho niveles de membresía con cobro mensual, cambios de plan 
 kind: client
 years: "2026"
 order: 4
-stack: [Next.js, Vercel, Supabase, Mercado Pago, Stripe, Cloudflare, Resend]
+languages: [TypeScript]
+stack: [Next.js, React, Supabase, PostgreSQL, Mercado Pago, MCP, Tailwind CSS, Vercel, Cloudflare, Resend, Stripe]
 role: "Arquitectura y desarrollo completo"
 facts:
   - { k: "Niveles", v: "8, con cobro mensual" }
@@ -19,10 +20,13 @@ Los socios tenían que registrarse, elegir un nivel, pagar cada mes y administra
 ## Qué construí
 
 - Cuentas con verificación de correo y recuperación de contraseña.
-- Ocho niveles con cobro mensual automático por Mercado Pago, y cambios de nivel al instante: al subir se paga la diferencia entre planes y la fecha de cobro no cambia.
+- Ocho niveles con cobro mensual automático por Mercado Pago, y cambios de nivel al instante: al subir se paga la diferencia entre planes y la fecha de cobro no cambia; al bajar, el cobro se reduce desde el siguiente pago.
+- Una membresía en línea se activa solo cuando el cobro queda aprobado, y cada pago de cambio de plan vale una sola vez. Un proceso diario concilia las suscripciones.
 - Un panel del socio con su plan actual, historial de pagos y cancelación.
-- Carga del documento de identidad desde el perfil del socio.
-- Correos automáticos (confirmaciones, recibos, avisos) desde el dominio del propio club.
+- Carga del documento de identidad desde el perfil del socio y firma del registro en PDF.
+- Un panel para la directiva: socios, eventos con registro de entrada por QR y avisos si un pago no se aplicó.
+- Un conector MCP de solo lectura: la directiva le pregunta a Claude por membresías y pagos, con acceso solo para administradores y bitácora de cada consulta.
+- Correos de confirmación y recuperación de cuenta desde el dominio del propio club.
 
 ## Arquitectura
 

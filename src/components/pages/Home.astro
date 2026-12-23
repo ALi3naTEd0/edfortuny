@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Diagram from '../Diagram.astro';
 import { diagramsFor } from '../../data/diagrams';
 import { getWork, getPosts, href, dateFmt, type Lang } from '../../i18n';
-import * as si from 'simple-icons';
+import TechList from '../TechList.astro';
+import { strip, iconOf } from '../../data/tech';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -14,27 +15,18 @@ const products = work.filter((w) => w.data.kind === 'product' && w.slug !== 'mis
 const client = work.filter((w) => w.data.kind === 'client');
 const posts = (await getPosts(lang)).slice(0, 3);
 
-// Tools I actually use. Logos from Simple Icons (CC0); Windows has no icon there, so it gets a plain four-pane glyph.
-const windowsPath = 'M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z';
-const stack: { name: string; path: string }[] = [
-  ['Claude', si.siClaude], ['Go', si.siGo], ['Python', si.siPython], ['TypeScript', si.siTypescript],
-  ['Svelte', si.siSvelte], ['Flutter', si.siFlutter], ['Next.js', si.siNextdotjs], ['Astro', si.siAstro], ['SQLite', si.siSqlite],
-  ['Postgres', si.siPostgresql], ['Supabase', si.siSupabase], ['Stripe', si.siStripe], ['Mercado Pago', si.siMercadopago], ['Resend', si.siResend],
-  ['Cloudflare', si.siCloudflare], ['Vercel', si.siVercel], ['GitHub Actions', si.siGithubactions],
-  ['Podman', si.siPodman], ['n8n', 'text'], ['WhatsApp', si.siWhatsapp], ['Asana', si.siAsana], ['Windows', null], ['Linux', si.siLinux],
-  ['Google Workspace', si.siGoogle],
-].map(([name, icon]: any) => ({ name, path: icon === 'text' ? '' : icon ? icon.path : windowsPath, logoOnly: name === 'Go' }));
+const stack = strip.map((name) => ({ name, path: iconOf(name), logoOnly: name === 'Go' }));
 
 const copy = {
   en: {
     eyebrow: 'Independent IT & software consultant — Mérida, MX',
     h1: ['Software that does the ', 'busywork', ', built end to end.'],
-    lede: "I'm Eduardo Fortuny. I design, build and run the whole thing: Go and Python services, Svelte and Flutter front ends, Cloudflare infrastructure, CI/CD and AI automation, plus day-to-day Windows and Linux administration and support. Then I hand it over so it's simple to use.",
+    lede: "I'm Eduardo Fortuny. I design, build and run the whole thing: Go and Python services, Svelte and Flutter front ends, Android apps, Cloudflare infrastructure, CI/CD and AI automation, plus day-to-day Windows and Linux administration and support. Then I hand it over so it's simple to use.",
     seeWork: 'See the work', whatFor: 'What I can do for you',
     term: { location: 'location', time: 'local time', building: 'building', studying: 'studying', driver: 'daily driver', open: 'open to', beta: 'public beta', study: 'Software Engineering, Hybridge', openTo: 'client projects · the right remote role', work: '· working hours', later: '· replies next morning' },
-    stackLabel: 'Technologies I use',
+    stackLabel: 'Technologies I use', langs: 'Languages', visit: 'Website',
     w1: ['Selected work · 01', "The product I'm ", 'building', '2026 → now'],
-    featText: 'Everything you watch on the TV or in the browser, logged by itself into one history that lives on your own computer, and sent to Trakt and Simkl by ID.',
+    featText: 'Everything you watch on the TV, the phone or the browser, logged by itself into one history that lives on your own computer. Now with its own Android TV and phone apps, and it updates itself.',
     readCase: 'Read the case', source: 'Source',
     w2: ['Selected work · 02', 'More things I ', 'shipped', 'open source'],
     w3: ['Selected work · 03', 'For ', 'clients', 'names withheld, architecture shown'],
@@ -60,12 +52,12 @@ const copy = {
   es: {
     eyebrow: 'Consultor independiente de TI y software — Mérida, MX',
     h1: ['Software que hace el ', 'trabajo tedioso', ', de principio a fin.'],
-    lede: 'Soy Eduardo Fortuny. Diseño, construyo y opero todo el sistema: servicios en Go y Python, interfaces en Svelte y Flutter, infraestructura en Cloudflare, CI/CD y automatización con IA, además de la administración y el soporte diario de equipos Windows y servidores Linux. Y te lo entrego listo para que sea fácil de usar.',
+    lede: 'Soy Eduardo Fortuny. Diseño, construyo y opero todo el sistema: servicios en Go y Python, interfaces en Svelte y Flutter, apps para Android, infraestructura en Cloudflare, CI/CD y automatización con IA, además de la administración y el soporte diario de equipos Windows y servidores Linux. Y te lo entrego listo para que sea fácil de usar.',
     seeWork: 'Ver proyectos', whatFor: 'Qué puedo hacer por ti',
     term: { location: 'ubicación', time: 'hora local', building: 'construyendo', studying: 'estudiando', driver: 'uso diario', open: 'abierto a', beta: 'beta pública', study: 'Ing. de Software, Hybridge', openTo: 'proyectos con clientes · el empleo remoto adecuado', work: '· en horario', later: '· respondo mañana' },
-    stackLabel: 'Tecnologías que uso',
+    stackLabel: 'Tecnologías que uso', langs: 'Lenguajes', visit: 'Sitio',
     w1: ['Proyectos · 01', 'El producto que estoy ', 'construyendo', '2026 → hoy'],
-    featText: 'Todo lo que ves en la tele o en el navegador queda registrado solo, en un historial que vive en tu propia computadora, y se manda a Trakt y Simkl por ID.',
+    featText: 'Todo lo que ves en la tele, el celular o el navegador queda registrado solo, en un historial que vive en tu propia computadora. Ahora con apps propias para Android TV y celular, y se actualiza solo.',
     readCase: 'Ver el caso', source: 'Código',
     w2: ['Proyectos · 02', 'Otras cosas que ', 'lancé', 'código abierto'],
     w3: ['Proyectos · 03', 'Para ', 'clientes', 'sin nombres, con la arquitectura'],
@@ -134,15 +126,16 @@ const copy = {
     </header>
     <article class="feature reveal">
       <div class="feature-media">
-        <div class="frame main"><div class="chrome"><i></i><i></i><i></i><span>misalatv · landing</span></div><img src={featured.data.cover} alt={featured.data.coverAlt} width="1400" height="729" loading="lazy" /></div>
+        <div class="frame main"><div class="chrome"><i></i><i></i><i></i><span>misalatv · dashboard</span></div><img src={featured.data.cover} alt={featured.data.coverAlt} width="1600" height="900" loading="lazy" /></div>
         <div class="frame float"><div class="chrome"><i></i><i></i><i></i><span>extension</span></div><img src="/img/misalatv-extension.webp" alt={copy.extAlt} width="1280" height="800" loading="lazy" /></div>
       </div>
       <div class="feature-copy">
         <div class="title-row"><img src={featured.data.icon} alt="" width="44" height="44" /><h3>{featured.data.title}</h3></div>
         <p>{copy.featText}</p>
         <dl class="facts">{featured.data.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
-        <ul class="tags">{featured.data.stack.map((s) => <li>{s}</li>)}</ul>
-        <p class="links"><a class="btn primary" href={href(lang, '/work/misalatv/')}>{copy.readCase} <span class="arr">→</span></a> <a href={featured.data.repo}>{copy.source}</a></p>
+        <TechList lang items={featured.data.languages} label={copy.langs} />
+        <TechList items={featured.data.stack} />
+        <p class="links"><a class="btn primary" href={href(lang, '/work/misalatv/')}>{copy.readCase} <span class="arr">→</span></a> {featured.data.site && <a href={featured.data.site}>{copy.visit}</a>} <a href={featured.data.repo}>{copy.source}</a></p>
       </div>
     </article>
   </div></section>
@@ -159,7 +152,8 @@ const copy = {
           <div class="pbody">
             <div class="title-row"><img src={p.data.icon} alt="" width="36" height="36" /><h3>{p.data.title}</h3><span class="yr mono">{p.data.years}</span></div>
             <p class="muted">{p.data.summary}</p>
-            <ul class="tags">{p.data.stack.slice(0, 4).map((s) => <li>{s}</li>)}</ul>
+            <TechList lang items={p.data.languages} label={copy.langs} />
+            <TechList items={p.data.stack.slice(0, 5)} />
           </div>
         </a>
       ))}
@@ -179,6 +173,8 @@ const copy = {
             <span class="eyebrow">{c.data.years}</span>
             <h3>{c.data.title}</h3>
             <p class="muted">{c.data.summary}</p>
+            <TechList lang items={c.data.languages} label={copy.langs} />
+            <TechList items={c.data.stack.slice(0, 6)} />
             <span class="more">{copy.readCase} <span class="arr">→</span></span>
           </div>
         </a>
@@ -324,7 +320,7 @@ const copy = {
   .ccard:nth-child(even) .cdiag { order: 2; }
   .cdiag { background: var(--paper); border-radius: 10px; border: 1px solid var(--line); }
   .cbody h3 { margin: 8px 0 10px; font-size: 1.7rem; }
-  .more { font-weight: 600; color: var(--accent); }
+  .more { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--accent); }
   .more .arr { display: inline-block; transition: transform .15s; }
   .ccard:hover .more .arr { transform: translateX(4px); }
   @media (max-width: 860px) { .ccard, .ccard:nth-child(even) { grid-template-columns: 1fr; } .ccard:nth-child(even) .cdiag { order: 0; } }

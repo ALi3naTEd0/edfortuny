@@ -4,14 +4,14 @@ type D = { title: string; width: number; height: number; nodes: DNode[]; edges: 
 
 const base: Record<string, D> = {
   'membership-platform': {
-    title: 'Membership platform: members reach the app through Cloudflare; the app uses Supabase for accounts and data, Stripe for billing and Resend for email.',
+    title: 'Membership platform: members reach the app through Cloudflare; the app uses Supabase for accounts and data, Mercado Pago for billing and Resend for email.',
     width: 780, height: 330,
     nodes: [
       { id: 'm', x: 10, y: 136, w: 130, label: 'Member', sub: 'any device' },
       { id: 'cf', x: 180, y: 136, w: 130, label: 'Cloudflare', sub: 'DNS · edge', kind: 'ext' },
       { id: 'app', x: 350, y: 126, w: 170, h: 78, label: 'Web app', sub: 'Vercel', kind: 'hub' },
       { id: 'sb', x: 590, y: 18, w: 180, label: 'Supabase', sub: 'auth · row-level isolation', kind: 'ext' },
-      { id: 'st', x: 590, y: 136, w: 180, label: 'Stripe', sub: '5 tiers · proration', kind: 'ext' },
+      { id: 'st', x: 590, y: 136, w: 180, label: 'Mercado Pago', sub: '8 tiers · monthly', kind: 'ext' },
       { id: 'rs', x: 590, y: 254, w: 180, label: 'Resend', sub: 'mail from club domain', kind: 'ext' },
     ],
     edges: [
@@ -67,15 +67,15 @@ const base: Record<string, D> = {
 
 const es: Record<string, string> = {
   // titles
-  'Membership platform: members reach the app through Cloudflare; the app uses Supabase for accounts and data, Stripe for billing and Resend for email.':
-    'Plataforma de membresías: los socios entran a la app a través de Cloudflare; la app usa Supabase para cuentas y datos, Stripe para cobros y Resend para correo.',
+  'Membership platform: members reach the app through Cloudflare; the app uses Supabase for accounts and data, Mercado Pago for billing and Resend for email.':
+    'Plataforma de membresías: los socios entran a la app a través de Cloudflare; la app usa Supabase para cuentas y datos, Mercado Pago para cobros y Resend para correo.',
   'Farm operations: field and office teams use two Python apps that sync a shared file through the GitHub API, with backups and exports.':
     'Operación agrícola: campo y oficina usan dos apps en Python que sincronizan un archivo compartido por la API de GitHub, con respaldos y exportaciones.',
   'Automation and AI: n8n pulls from business tools and delivers WhatsApp alerts; an orchestrator routes requests to specialist agents with a shared profile.':
     'Automatización e IA: n8n toma datos de las herramientas del negocio y manda avisos por WhatsApp; un orquestador reparte cada petición entre agentes especialistas con un perfil compartido.',
   // nodes and edges
   Member: 'Socio', 'any device': 'cualquier dispositivo', 'Web app': 'App web',
-  'auth · row-level isolation': 'auth · aislamiento por fila', '5 tiers · proration': '5 niveles · prorrateo',
+  'auth · row-level isolation': 'auth · aislamiento por fila', '8 tiers · monthly': '8 niveles · mensual',
   'mail from club domain': 'correo del dominio del club', accounts: 'cuentas', billing: 'cobros', receipts: 'recibos',
   'Field + office': 'Campo + oficina', 'Batch control': 'Control de lotes', 'In/out log': 'Entradas y salidas',
   Exports: 'Exportaciones', 'Local cache': 'Caché local', 'works offline': 'funciona sin red',

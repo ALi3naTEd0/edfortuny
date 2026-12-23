@@ -1,15 +1,15 @@
 ---
 title: Membership platform for a private club
-summary: Accounts, five membership tiers billed monthly, plan changes with proration and identity checks, built for a club that wanted to run memberships online.
+summary: Accounts, eight membership tiers billed monthly, instant plan changes and identity checks, built for a club that wanted to run memberships online.
 kind: client
 years: "2026"
 order: 4
-stack: [Next.js, Vercel, Supabase, Stripe, Cloudflare, Resend]
+stack: [Next.js, Vercel, Supabase, Mercado Pago, Stripe, Cloudflare, Resend]
 role: "Architecture and full build"
 facts:
-  - { k: "Tiers", v: "5, billed monthly" }
+  - { k: "Tiers", v: "8, billed monthly" }
   - { k: "Card data on our servers", v: "None" }
-  - { k: "Plan changes", v: "Instant, prorated" }
+  - { k: "Plan changes", v: "Instant, same billing date" }
 ---
 
 ## What the club needed
@@ -19,11 +19,11 @@ Members had to sign up, choose a tier, pay every month and manage their membersh
 ## What I built
 
 - Accounts with email verification and password recovery.
-- Five tiers with automatic monthly billing through Stripe, and instant upgrades or downgrades with proration.
+- Eight tiers with automatic monthly billing through Mercado Pago, and instant upgrades or downgrades: an upgrade charges the difference between plans and the billing date stays the same.
 - A member dashboard with the current plan, billing history and cancellation.
 - Identity document upload from the member's profile.
 - Transactional email (confirmations, receipts, notices) from the club's own domain.
 
 ## Architecture
 
-Vercel for the app, Supabase for the database with row-level isolation between users, Stripe for payments (no card data on our servers), Cloudflare in front, and Resend for email.
+Vercel for the app, Supabase for the database with row-level isolation between users, Mercado Pago for payments (no card data on our servers), Cloudflare in front, and Resend for email. The first version was tested with Stripe; production runs on Mercado Pago.

@@ -3,9 +3,9 @@ title: CatchMe
 summary: Un gestor de descargas de escritorio que pausa, reanuda y sobrevive a reinicios, con instaladores para Linux, Windows y macOS.
 kind: product
 years: "2025–2026"
-order: 2
+order: 5
 languages: [Go, Dart]
-stack: [Flutter, WebSocket, GitHub Actions, AppImage, Inno Setup]
+stack: [Flutter, WebSocket, Linux, Windows, macOS, GitHub Actions, AppImage, Inno Setup]
 repo: https://github.com/ALi3naTEd0/CatchMe
 cover: /img/catchme.webp
 coverAlt: "CatchMe en macOS: vista de descargas con el campo para pegar un enlace y el motor conectado"

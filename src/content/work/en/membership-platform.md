@@ -3,7 +3,7 @@ title: Membership platform for a private club
 summary: Accounts, eight membership tiers billed monthly, instant plan changes and identity checks, built for a club that wanted to run memberships online.
 kind: client
 years: "2026"
-order: 4
+order: 6
 languages: [TypeScript]
 stack: [Next.js, React, Supabase, PostgreSQL, Mercado Pago, MCP, Tailwind CSS, Vercel, Cloudflare, Resend, Stripe]
 role: "Architecture and full build"

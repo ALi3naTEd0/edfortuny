@@ -1,0 +1,2 @@
+Logos: gilbarbara/logos (CC0), Devicon (MIT, konpa and contributors: Flutter, SQLite, Podman) and Simple Icons (CC0: Stripe, Mercado Pago, AppImage, Flatpak, Apple).
+Each logo is a trademark of its owner, used only to name the technology.

@@ -2,9 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Diagram from '../Diagram.astro';
 import { diagramsFor } from '../../data/diagrams';
-import { getWork, getPosts, href, dateFmt, type Lang } from '../../i18n';
+import { getWork, href, type Lang } from '../../i18n';
 import TechList from '../TechList.astro';
-import { strip, iconOf } from '../../data/tech';
+import Stage from '../Stage.astro';
+import { strip, iconOf, isWordmark } from '../../data/tech';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,9 +14,6 @@ const work = await getWork(lang);
 const featured = work.find((w) => w.slug === 'misalatv')!;
 const products = work.filter((w) => w.data.kind === 'product' && w.slug !== 'misalatv');
 const client = work.filter((w) => w.data.kind === 'client');
-const posts = (await getPosts(lang)).slice(0, 3);
-
-const stack = strip.map((name) => ({ name, path: iconOf(name), logoOnly: name === 'Go' }));
 
 const copy = {
   en: {
@@ -25,19 +23,19 @@ const copy = {
     seeWork: 'See the work', whatFor: 'What I can do for you',
     term: { location: 'location', time: 'local time', building: 'building', studying: 'studying', driver: 'daily driver', open: 'open to', beta: 'public beta', study: 'Software Engineering, Hybridge', openTo: 'client projects · the right remote role', work: '· working hours', later: '· replies next morning' },
     stackLabel: 'Technologies I use', langs: 'Languages', visit: 'Website',
-    w1: ['Selected work · 01', "The product I'm ", 'building', '2026 → now'],
+    w1: ['Selected work · 01', "The product I'm ", 'building', '2026 → now · open source'],
     featText: 'Everything you watch on the TV, the phone or the browser, logged by itself into one history that lives on your own computer. Now with its own Android TV and phone apps, and it updates itself.',
-    readCase: 'Read the case', source: 'Source',
-    w2: ['Selected work · 02', 'More things I ', 'shipped', 'open source'],
+    credit: 'Demo data. Film: Sintel © Blender Foundation, CC BY 3.0', readCase: 'Read the case', source: 'Source',
+    w2: ['Selected work · 02', 'More things I ', 'build', 'Rate Me! and CatchMe are open source'],
     w3: ['Selected work · 03', 'For ', 'clients', 'names withheld, architecture shown'],
     sv: ['Services', 'What I can ', 'do', ' for you', 'remote · Mexico & abroad · ES / EN'],
     services: [
-      { t: 'Custom web platforms', d: 'Accounts, recurring billing and transactional email, without card data ever touching your servers.', s: 'Vercel · Supabase · Mercado Pago · Stripe · Cloudflare' },
-      { t: 'Operations apps', d: 'Tools your field and office teams actually open: batches, stock, reports. They export to Excel and keep working offline.', s: 'Python · Flet · Flutter' },
-      { t: 'Automation & AI', d: 'The right message on WhatsApp at the right time, and AI agents that know your context instead of a blank chat.', s: 'n8n · Podman · Claude' },
-      { t: 'DevOps', d: 'Automated builds, tests and deploys on every change, containers, and installers for Windows, macOS and Linux tested before each release.', s: 'GitHub Actions · Podman · Cloudflare · Vercel' },
-      { t: 'SysAdmin & support', d: 'Windows computers, Linux servers, users, backups and updates, with remote support so your team keeps working.', s: 'Windows · Linux · Workspace · remote support' },
-      { t: 'IT operations', d: 'ERP operations, Google Workspace, and rolling out tools like Asana or respond.io so people actually use them.', s: 'ERP · Workspace · Asana · respond.io' },
+      { t: 'Custom web platforms', d: 'Accounts, recurring billing and transactional email, without card data ever touching your servers.', s: ['Vercel', 'Supabase', 'Mercado Pago', 'Stripe', 'Cloudflare'] },
+      { t: 'Operations apps', d: 'Tools your field and office teams actually open: batches, stock, reports. They export to Excel and keep working offline.', s: ['Python', 'Flet', 'Flutter'] },
+      { t: 'Automation & AI', d: 'The right message on WhatsApp at the right time, and AI agents that know your context instead of a blank chat.', s: ['n8n', 'Podman', 'Claude'] },
+      { t: 'DevOps', d: 'Automated builds, tests and deploys on every change, containers, and installers for Windows, macOS and Linux tested before each release.', s: ['GitHub Actions', 'Podman', 'Cloudflare', 'Vercel'] },
+      { t: 'SysAdmin & support', d: 'Windows computers, Linux servers, users, backups and updates, with remote support so your team keeps working.', s: ['Windows', 'Linux', 'Google Workspace', 'remote support'] },
+      { t: 'IT operations', d: 'ERP operations, Google Workspace, and rolling out tools like Asana or respond.io so people actually use them.', s: ['ERP', 'Google Workspace', 'Asana', 'respond.io'] },
     ],
     mt: ['Method', 'How I ', 'work', '3 steps'],
     steps: [
@@ -45,9 +43,6 @@ const copy = {
       { t: 'Ship small, ship often', d: 'A working version in days, not months. Every step is something you can use and judge.' },
       { t: 'Hand it over', d: 'Simple for the person using it: automatic beats a button, a button beats a manual. Docs and training included.' },
     ],
-    wr: ['Writing', 'Notes from ', 'real', ' fixes', 'all posts →', 'soon'],
-    topics: ['Why a disk says “no space left” with gigabytes free (btrfs metadata)', 'A black video window that was never the GPU driver', 'Keeping a self-hosted WhatsApp gateway alive'],
-    extAlt: 'MiSalaTV browser extension linked and showing what is playing',
   },
   es: {
     eyebrow: 'Consultor independiente de TI y software — Mérida, MX',
@@ -56,19 +51,19 @@ const copy = {
     seeWork: 'Ver proyectos', whatFor: 'Qué puedo hacer por ti',
     term: { location: 'ubicación', time: 'hora local', building: 'construyendo', studying: 'estudiando', driver: 'uso diario', open: 'abierto a', beta: 'beta pública', study: 'Ing. de Software, Hybridge', openTo: 'proyectos con clientes · el empleo remoto adecuado', work: '· en horario', later: '· respondo mañana' },
     stackLabel: 'Tecnologías que uso', langs: 'Lenguajes', visit: 'Sitio',
-    w1: ['Proyectos · 01', 'El producto que estoy ', 'construyendo', '2026 → hoy'],
+    w1: ['Proyectos · 01', 'El producto que estoy ', 'construyendo', '2026 → hoy · código abierto'],
     featText: 'Todo lo que ves en la tele, el celular o el navegador queda registrado solo, en un historial que vive en tu propia computadora. Ahora con apps propias para Android TV y celular, y se actualiza solo.',
-    readCase: 'Ver el caso', source: 'Código',
-    w2: ['Proyectos · 02', 'Otras cosas que ', 'lancé', 'código abierto'],
+    credit: 'Datos de demostración. Película: Sintel © Blender Foundation, CC BY 3.0', readCase: 'Ver el caso', source: 'Código',
+    w2: ['Proyectos · 02', 'Otras cosas que ', 'construyo', 'Rate Me! y CatchMe son de código abierto'],
     w3: ['Proyectos · 03', 'Para ', 'clientes', 'sin nombres, con la arquitectura'],
     sv: ['Servicios', 'Qué puedo ', 'hacer', ' por ti', 'remoto · México y el extranjero · ES / EN'],
     services: [
-      { t: 'Plataformas web a la medida', d: 'Cuentas, cobros recurrentes y correos automáticos, sin que los datos de tarjeta toquen nunca tus servidores.', s: 'Vercel · Supabase · Mercado Pago · Stripe · Cloudflare' },
-      { t: 'Apps de operación', d: 'Herramientas que tu equipo de campo y de oficina sí abre: lotes, inventario, reportes. Exportan a Excel y funcionan sin internet.', s: 'Python · Flet · Flutter' },
-      { t: 'Automatización e IA', d: 'El mensaje correcto por WhatsApp en el momento correcto, y agentes de IA que conocen tu contexto en lugar de un chat en blanco.', s: 'n8n · Podman · Claude' },
-      { t: 'DevOps', d: 'Compilación, pruebas y despliegue automáticos en cada cambio, contenedores, e instaladores para Windows, macOS y Linux probados antes de cada versión.', s: 'GitHub Actions · Podman · Cloudflare · Vercel' },
-      { t: 'SysAdmin y soporte', d: 'Equipos Windows, servidores Linux, usuarios, respaldos y actualizaciones, con soporte remoto para que tu equipo no se detenga.', s: 'Windows · Linux · Workspace · soporte remoto' },
-      { t: 'Operación de TI', d: 'Operación de ERP, Google Workspace, e implementación de herramientas como Asana o respond.io para que la gente sí las use.', s: 'ERP · Workspace · Asana · respond.io' },
+      { t: 'Plataformas web a la medida', d: 'Cuentas, cobros recurrentes y correos automáticos, sin que los datos de tarjeta toquen nunca tus servidores.', s: ['Vercel', 'Supabase', 'Mercado Pago', 'Stripe', 'Cloudflare'] },
+      { t: 'Apps de operación', d: 'Herramientas que tu equipo de campo y de oficina sí abre: lotes, inventario, reportes. Exportan a Excel y funcionan sin internet.', s: ['Python', 'Flet', 'Flutter'] },
+      { t: 'Automatización e IA', d: 'El mensaje correcto por WhatsApp en el momento correcto, y agentes de IA que conocen tu contexto en lugar de un chat en blanco.', s: ['n8n', 'Podman', 'Claude'] },
+      { t: 'DevOps', d: 'Compilación, pruebas y despliegue automáticos en cada cambio, contenedores, e instaladores para Windows, macOS y Linux probados antes de cada versión.', s: ['GitHub Actions', 'Podman', 'Cloudflare', 'Vercel'] },
+      { t: 'SysAdmin y soporte', d: 'Equipos Windows, servidores Linux, usuarios, respaldos y actualizaciones, con soporte remoto para que tu equipo no se detenga.', s: ['Windows', 'Linux', 'Google Workspace', 'soporte remoto'] },
+      { t: 'Operación de TI', d: 'Operación de ERP, Google Workspace, e implementación de herramientas como Asana o respond.io para que la gente sí las use.', s: ['ERP', 'Google Workspace', 'Asana', 'respond.io'] },
     ],
     mt: ['Método', 'Cómo ', 'trabajo', '3 pasos'],
     steps: [
@@ -76,9 +71,6 @@ const copy = {
       { t: 'Entregar en pequeño y seguido', d: 'Una versión que funciona en días, no en meses. Cada paso es algo que puedes usar y evaluar.' },
       { t: 'Dejarlo en tus manos', d: 'Simple para quien lo usa: lo automático gana a un botón, y un botón gana a un manual. Documentación y capacitación incluidas.' },
     ],
-    wr: ['Blog', 'Notas de problemas ', 'reales', '', 'ver todo →', 'pronto'],
-    topics: ['Por qué un disco dice “sin espacio” con gigas libres (metadatos de btrfs)', 'Una ventana de video negra que nunca fue culpa del driver', 'Cómo mantener vivo un gateway de WhatsApp propio'],
-    extAlt: 'Extensión de MiSalaTV vinculada, mostrando lo que se está reproduciendo',
   },
 }[lang];
 ---
@@ -109,14 +101,16 @@ const copy = {
     </aside>
   </section>
 
-  <div class="marquee t-lime" aria-label={copy.stackLabel}>
-    <div class="track">
-      {[...stack, ...stack].map((s, i) => (
-        <span class:list={["tool", { wide: s.logoOnly }]} aria-hidden={i >= stack.length ? 'true' : undefined}>
-          {s.path && <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>}{s.logoOnly ? <span class="sr">{s.name}</span> : s.name}
-        </span>
-      ))}
-    </div>
+  <div class="marquee t-lime" role="group" aria-label={copy.stackLabel}>
+    {strip.map((row, r) => (
+      <div class:list={['track', { back: r === 1 }]}>
+        {[0, 1].map((copyN) => (
+          <ul aria-hidden={copyN === 1 ? 'true' : undefined}>
+            {row.map((name) => <li><img src={iconOf(name)} alt={isWordmark(name) ? name : ''} class:list={{ wide: isWordmark(name) }} width="34" height="34" />{!isWordmark(name) && <span>{name}</span>}</li>)}
+          </ul>
+        ))}
+      </div>
+    ))}
   </div>
 
   <section id="work" class="band t-dark"><div class="wrap">
@@ -126,8 +120,8 @@ const copy = {
     </header>
     <article class="feature reveal">
       <div class="feature-media">
-        <div class="frame main"><div class="chrome"><i></i><i></i><i></i><span>misalatv · dashboard</span></div><img src={featured.data.cover} alt={featured.data.coverAlt} width="1600" height="900" loading="lazy" /></div>
-        <div class="frame float"><div class="chrome"><i></i><i></i><i></i><span>extension</span></div><img src="/img/misalatv-extension.webp" alt={copy.extAlt} width="1280" height="800" loading="lazy" /></div>
+        <div class="frame"><Stage slug="misalatv" lang={lang} named /></div>
+        <p class="credit mono">{copy.credit}</p>
       </div>
       <div class="feature-copy">
         <div class="title-row"><img src={featured.data.icon} alt="" width="44" height="44" /><h3>{featured.data.title}</h3></div>
@@ -145,17 +139,19 @@ const copy = {
       <div><p class="eyebrow">{copy.w2[0]}</p><h2>{copy.w2[1]}<em>{copy.w2[2]}</em></h2></div>
       <span class="idx">{copy.w2[3]}</span>
     </header>
-    <div class="duo">
-      {products.map((p) => (
-        <a class="pcard reveal" href={href(lang, `/work/${p.slug}/`)}>
-          <div class="shot"><img src={p.data.cover} alt={p.data.coverAlt} loading="lazy" /></div>
+    <div class="deck">
+      {products.map((p, i) => (
+        <article class:list={['panel', 't-dark', { flip: i % 2 }]} style={`--i:${i}`}>
           <div class="pbody">
-            <div class="title-row"><img src={p.data.icon} alt="" width="36" height="36" /><h3>{p.data.title}</h3><span class="yr mono">{p.data.years}</span></div>
-            <p class="muted">{p.data.summary}</p>
+            <span class="eyebrow">{p.data.years}</span>
+            <div class="title-row"><img src={p.data.icon} alt="" width="44" height="44" /><h3>{p.data.title}</h3></div>
+            <p>{p.data.summary}</p>
             <TechList lang items={p.data.languages} label={copy.langs} />
-            <TechList items={p.data.stack.slice(0, 5)} />
+            <TechList items={p.data.stack.slice(0, 6)} />
+            <p class="links"><a class="btn primary cover" href={href(lang, `/work/${p.slug}/`)}>{copy.readCase}<span class="sr">: {p.data.title}</span> <span class="arr">→</span></a></p>
           </div>
-        </a>
+          <div class="pstage"><Stage slug={p.slug} lang={lang} named /></div>
+        </article>
       ))}
     </div>
   </div></section>
@@ -193,7 +189,7 @@ const copy = {
           <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
           <h3>{s.t}</h3>
           <p>{s.d}</p>
-          <span class="stk mono">{s.s}</span>
+          <TechList items={s.s} />
         </li>
       ))}
     </ol>
@@ -215,25 +211,6 @@ const copy = {
     </div>
   </div></section>
 
-  <section class="band t-dark"><div class="wrap">
-    <header class="section-head">
-      <div><p class="eyebrow">{copy.wr[0]}</p><h2>{copy.wr[1]}<em>{copy.wr[2]}</em>{copy.wr[3]}</h2></div>
-      <a class="idx" href={href(lang, '/blog/')}>{copy.wr[4]}</a>
-    </header>
-    {posts.length ? (
-      <ul class="posts">
-        {posts.map((p) => (
-          <li><a href={href(lang, `/blog/${p.slug}/`)}><span class="mono muted">{dateFmt(lang, p.data.date)}</span><span class="pt">{p.data.title}</span><span class="arr">→</span></a></li>
-        ))}
-      </ul>
-    ) : (
-      <ul class="posts soon">
-        {copy.topics.map((t) => (
-          <li><div><span class="mono muted">{copy.wr[5]}</span><span class="pt">{t}</span><span class="arr">·</span></div></li>
-        ))}
-      </ul>
-    )}
-  </div></section>
 </Base>
 
 <script>
@@ -255,6 +232,11 @@ const copy = {
 <style>
   .hero { padding-bottom: clamp(64px, 9vw, 112px); display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding-top: clamp(48px, 8vw, 104px); }
   .hero h1 { margin: 18px 0 22px; }
+  .hero-copy > *, .term dl div { animation: rise .7s cubic-bezier(.2, .8, .3, 1) both; }
+  .hero-copy > :nth-child(2) { animation-delay: .08s; } .hero-copy > :nth-child(3) { animation-delay: .18s; } .hero-copy > :nth-child(4) { animation-delay: .28s; }
+  .term dl div { animation-duration: .4s; animation-delay: calc(.35s + var(--n, 0) * .13s); }
+  .term dl div:nth-child(2) { --n: 1; } .term dl div:nth-child(3) { --n: 2; } .term dl div:nth-child(4) { --n: 3; } .term dl div:nth-child(5) { --n: 4; } .term dl div:nth-child(6) { --n: 5; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
 
@@ -277,19 +259,25 @@ const copy = {
   @keyframes blink { 50% { opacity: 0; } }
   @media (max-width: 480px) { .term dl div { grid-template-columns: 96px 1fr; } }
 
-  .marquee { border-block: 1px solid var(--ink); background: var(--paper); color: var(--ink); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .track { display: flex; gap: 48px; width: max-content; padding: 20px 0; animation: scroll 60s linear infinite; }
-  .tool { display: inline-flex; align-items: center; gap: 12px; font-family: var(--sans); font-weight: 600; font-size: 1.15rem; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
-  .tool svg { flex: none; }
-  .tool.wide svg { width: 52px; height: 52px; margin: -13px 0; }
+  .marquee { border-block: 1px solid var(--ink); background: var(--paper); overflow: hidden; padding: 22px 0; display: grid; gap: 14px; }
+  .track { display: flex; width: max-content; animation: scroll 70s linear infinite; }
+  .track.back { animation-direction: reverse; animation-duration: 80s; }
+  .track ul { display: flex; gap: 14px; padding: 0 14px 0 0; margin: 0; list-style: none; }
+  .track li { display: inline-flex; align-items: center; gap: 12px; height: 62px; padding: 0 20px 0 14px; border-radius: 16px; background: #fff; color: #12130f; font-weight: 650; font-size: 1.05rem; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 6px 14px -8px rgba(17, 20, 10, .45); transition: transform .2s; }
+  .track li:hover { transform: translateY(-4px) rotate(-1.5deg); }
+  .track img { width: 34px; height: 34px; object-fit: contain; }
+  .track img.wide { width: 70px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .marquee:hover .track { animation-play-state: paused; }
   @keyframes scroll { to { transform: translateX(-50%); } }
 
-  .feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
-  .feature-media { position: relative; padding-bottom: 14%; }
-  .feature-media .main { transform: rotate(-1deg); }
-  .feature-media .float { position: absolute; width: 52%; right: -4%; bottom: 0; transform: rotate(2deg); }
+  .feature { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(28px, 4vw, 48px); align-items: center; }
+  .credit { margin: 14px 0 0; font-size: .7rem; color: var(--muted); }
+  /* The screen stands up as it scrolls into view. */
+  @supports (animation-timeline: view()) {
+    .feature-media .frame { transform-origin: 50% 100%; animation: stand linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    @keyframes stand { from { transform: perspective(1200px) rotateX(24deg) scale(.88); } to { transform: perspective(1200px); } }
+  }
   .title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .title-row h3 { margin: 0; font-size: 2rem; }
   .title-row img { border-radius: 10px; }
@@ -298,20 +286,21 @@ const copy = {
   .facts dt { font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .facts dd { margin: 4px 0 0; font-weight: 600; font-size: .95rem; }
   .links { display: flex; align-items: center; gap: 18px; margin-top: 22px; }
-  @media (max-width: 900px) { .feature { grid-template-columns: 1fr; } .feature-media .float { right: 0; } }
+  @media (max-width: 900px) { .feature { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
 
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
-  .pcard { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); background: var(--card); overflow: hidden; transition: transform .2s, border-color .2s; }
-  .pcard:hover { transform: translateY(-4px); border-color: var(--accent); color: var(--ink); }
-  .shot { aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); border-bottom: 1px solid var(--line); }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
-  .pcard:hover .shot img { transform: scale(1.03); }
-  .pbody { padding: 20px 22px 22px; }
-  .pbody .title-row h3 { font-size: 1.5rem; }
-  .yr { margin-left: auto; font-size: .72rem; color: var(--muted); }
-  .pbody p { font-size: .98rem; }
+  /* Each project is a card that slides over the previous one. */
+  .deck { display: grid; gap: 28px; }
+  .panel { position: relative; display: grid; grid-template-columns: 1fr 1.25fr; border-radius: 24px; overflow: hidden; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 -14px 40px -22px rgba(0, 0, 0, .55); }
+  .panel.flip { grid-template-columns: 1.25fr 1fr; }
+  .panel.flip .pstage { order: -1; }
+  .pbody { padding: clamp(24px, 3.4vw, 44px); align-self: center; }
+  .pbody .title-row { margin: 12px 0 14px; }
+  .pbody > p { color: var(--ink-2); }
+  .pstage { display: grid; min-height: 100%; }
+  .cover::after { content: ''; position: absolute; inset: 0; }
+  @media (min-width: 961px) and (min-height: 740px) { .panel { position: sticky; top: calc(84px + var(--i) * 14px); min-height: min(580px, calc(100vh - 160px)); } }
+  @media (max-width: 960px) { .panel, .panel.flip { grid-template-columns: 1fr; } .panel .pstage { order: -1; } }
 
   .clients { display: grid; gap: 20px; }
   .ccard { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; padding: 22px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); background: var(--card); transition: border-color .2s, transform .2s; }
@@ -332,7 +321,7 @@ const copy = {
   .services .n { color: var(--accent); font-size: .85rem; }
   .services h3 { font-size: 1.8rem; margin: 0; }
   .services p { margin: 0; color: var(--ink-2); max-width: 46ch; }
-  .services .stk { font-size: .74rem; color: var(--muted); margin-top: 6px; }
+  .services :global(.tech) { margin-top: 8px; }
   @media (max-width: 760px) { .services { grid-template-columns: 1fr; } .services li:nth-child(odd) { border-right: 0; } .services li:nth-child(even) { padding-left: 0; } }
 
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -341,12 +330,4 @@ const copy = {
   .step h3 { position: relative; margin-top: 40px; }
   .step p { position: relative; margin: 0; }
   @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
-
-  .posts { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  .posts li > * { display: grid; grid-template-columns: 110px 1fr auto; gap: 20px; align-items: baseline; padding: 20px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
-  .posts .pt { font-family: var(--serif); font-size: 1.35rem; }
-  .posts a:hover .pt { color: var(--accent); }
-  .posts .mono { font-size: .76rem; }
-  .soon .pt { color: var(--ink-2); }
-  @media (max-width: 600px) { .posts li > * { grid-template-columns: 1fr; gap: 4px; } .posts .arr { display: none; } }
 </style>

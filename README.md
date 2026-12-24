@@ -18,6 +18,6 @@ Live at https://edfortuny.edfortuny-66a.workers.dev until the custom domain is c
 ## Content
 
 - Case studies: `src/content/work/{es,en}/*.md` (same file name in both languages).
-- Blog posts: `src/content/blog/{es,en}/*.md`.
+- Project scenes (animated): `src/components/Stage.astro`. Logos: `public/tech/`, mapped in `src/data/tech.ts`.
 - Architecture diagrams: `src/data/diagrams.ts` (Spanish labels in the same file).
 - UI strings: `src/i18n/index.ts`.

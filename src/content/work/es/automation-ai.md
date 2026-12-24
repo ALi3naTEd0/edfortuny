@@ -3,7 +3,7 @@ title: Automatización y agentes de IA
 summary: Flujos propios que mandan el mensaje correcto por WhatsApp en el momento correcto, y equipos de agentes de IA coordinados por un orquestador.
 kind: client
 years: "2025–2026"
-order: 6
+order: 8
 stack: [n8n, Podman, WhatsApp, Claude, respond.io]
 role: "Diseño, hospedaje y capacitación"
 facts:

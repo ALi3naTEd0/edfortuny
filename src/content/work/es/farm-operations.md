@@ -3,7 +3,7 @@ title: Apps de operación para una granja
 summary: Herramientas multiplataforma para registrar lotes de cultivo y controlar entradas y salidas por lote y por sitio, con exportaciones y una sincronización que funciona para campo y oficina.
 kind: client
 years: "2025–2026"
-order: 5
+order: 7
 languages: [Python]
 stack: [Flet, Tkinter, pandas, matplotlib, GitHub API, GitHub Actions, Asana]
 role: "Apps, diseño de la sincronización, implementación de Asana"

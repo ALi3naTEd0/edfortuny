@@ -10,7 +10,7 @@ site: https://misalatv-api.edfortuny-66a.workers.dev
 repo: https://github.com/ALi3naTEd0/misalatv
 cover: /img/misalatv-now.webp
 coverAlt: "MiSalaTV dashboard: what is playing, full width, with quality, progress and end time"
-icon: /img/misalatv-icon.png
+icon: /img/misalatv-icon.svg
 role: "Design, code, infrastructure, packaging"
 facts:
   - { k: "Where your history lives", v: "Your computer, never the cloud" }

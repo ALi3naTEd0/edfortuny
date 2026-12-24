@@ -1,28 +1,26 @@
-import * as si from 'simple-icons';
-
-// Logos from Simple Icons (CC0), keyed by the name shown on the site.
-// Windows has no icon there, so it gets a plain four-pane glyph. Names without a logo show as text.
-const windowsPath = 'M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z';
-
+// Full-colour logos live in public/tech (sources and licences in LICENSES.txt), keyed by the name shown on the site.
+// Names without a logo show as text.
 const icons: Record<string, string> = {
-  Claude: si.siClaude.path, MCP: si.siModelcontextprotocol.path,
-  Go: si.siGo.path, Python: si.siPython.path, TypeScript: si.siTypescript.path, Kotlin: si.siKotlin.path, Dart: si.siDart.path,
-  Svelte: si.siSvelte.path, 'Svelte 5': si.siSvelte.path, Flutter: si.siFlutter.path, React: si.siReact.path,
-  'Next.js': si.siNextdotjs.path, 'Tailwind CSS': si.siTailwindcss.path, Astro: si.siAstro.path, pandas: si.siPandas.path,
-  SQLite: si.siSqlite.path, PostgreSQL: si.siPostgresql.path, Supabase: si.siSupabase.path,
-  Stripe: si.siStripe.path, 'Mercado Pago': si.siMercadopago.path, Resend: si.siResend.path,
-  Cloudflare: si.siCloudflare.path, 'Cloudflare Workers': si.siCloudflareworkers.path, Vercel: si.siVercel.path,
-  'GitHub Actions': si.siGithubactions.path, 'GitHub API': si.siGithub.path,
-  Podman: si.siPodman.path, Docker: si.siDocker.path, AppImage: si.siAppimage.path, Flatpak: si.siFlatpak.path,
-  Android: si.siAndroid.path, 'Android TV': si.siAndroid.path, Windows: windowsPath, Linux: si.siLinux.path,
-  WhatsApp: si.siWhatsapp.path, Asana: si.siAsana.path, 'Google Workspace': si.siGoogle.path,
+  Claude: 'claude', MCP: 'mcp', n8n: 'n8n',
+  Go: 'go', Python: 'python', TypeScript: 'typescript', Kotlin: 'kotlin', Dart: 'dart',
+  Svelte: 'svelte', 'Svelte 5': 'svelte', Flutter: 'flutter', React: 'react', Preact: 'preact', 'Next.js': 'nextjs',
+  'Tailwind CSS': 'tailwind', Astro: 'astro', Vite: 'vite', pandas: 'pandas', WebSocket: 'websocket', PWA: 'pwa',
+  SQLite: 'sqlite', PostgreSQL: 'postgresql', Supabase: 'supabase',
+  Stripe: 'stripe', 'Mercado Pago': 'mercadopago', Resend: 'resend',
+  Cloudflare: 'cloudflare', D1: 'cloudflare', 'Cloudflare Workers': 'workers', 'Durable Objects': 'workers', Vercel: 'vercel',
+  'GitHub Actions': 'actions', 'GitHub API': 'github',
+  Podman: 'podman', Docker: 'docker', AppImage: 'appimage', Flatpak: 'flatpak',
+  Android: 'android', 'Android TV': 'android', Windows: 'windows', Linux: 'linux', macOS: 'apple',
+  WhatsApp: 'whatsapp', Asana: 'asana', 'Google Workspace': 'google',
 };
 
-export const iconOf = (name: string): string | undefined => icons[name];
+export const iconOf = (name: string): string | undefined => icons[name] && `/tech/${icons[name]}.svg`;
 
-/** The moving strip on the home page: tools I actually use. */
+/** Logos that already spell the name, so the name is not repeated next to them. */
+export const isWordmark = (name: string) => name === 'Go' || name === 'PWA';
+
+/** The two moving rows on the home page: tools I actually use. */
 export const strip = [
-  'Claude', 'Go', 'Python', 'TypeScript', 'Kotlin', 'Dart', 'Svelte', 'Flutter', 'React', 'Next.js', 'Tailwind CSS', 'Astro',
-  'SQLite', 'PostgreSQL', 'Supabase', 'Mercado Pago', 'Stripe', 'Resend', 'Cloudflare', 'Vercel', 'GitHub Actions',
-  'Docker', 'Podman', 'MCP', 'n8n', 'WhatsApp', 'Asana', 'Android', 'Windows', 'Linux', 'Google Workspace',
+  ['Claude', 'Go', 'Python', 'TypeScript', 'Kotlin', 'Dart', 'Svelte', 'Flutter', 'React', 'Preact', 'Next.js', 'Tailwind CSS', 'Astro', 'SQLite', 'PostgreSQL', 'Supabase'],
+  ['Mercado Pago', 'Stripe', 'Resend', 'Cloudflare', 'Vercel', 'GitHub Actions', 'Docker', 'Podman', 'MCP', 'n8n', 'WhatsApp', 'Asana', 'Android', 'Windows', 'Linux', 'macOS', 'Google Workspace'],
 ];

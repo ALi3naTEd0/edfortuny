@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Diagram from '../Diagram.astro';
+import Stage from '../Stage.astro';
 import TechList from '../TechList.astro';
 import { diagramsFor } from '../../data/diagrams';
 import { getWork, href, type Lang } from '../../i18n';
@@ -10,8 +11,8 @@ const { lang } = Astro.props;
 const diagrams = diagramsFor(lang);
 const work = await getWork(lang);
 const c = {
-  en: { title: 'Work — Eduardo Fortuny', desc: 'Products I build and ship, and the kind of work I do for clients.', eyebrow: `Work / ${work.length} cases`, h1: ['Things I ', 'built', ', and why they exist.'], lede: 'My own products are open source. Client projects are described by what was built and how, never by who it was for.', product: 'My product', client: 'Client work' },
-  es: { title: 'Proyectos — Eduardo Fortuny', desc: 'Productos que construyo y lanzo, y el tipo de trabajo que hago para clientes.', eyebrow: `Proyectos / ${work.length} casos`, h1: ['Cosas que ', 'construí', ', y por qué existen.'], lede: 'Mis productos son de código abierto. Los proyectos de clientes se describen por lo que se construyó y cómo, nunca por para quién.', product: 'Producto propio', client: 'Para cliente' },
+  en: { title: 'Work — Eduardo Fortuny', desc: 'Products I build and ship, and the kind of work I do for clients.', eyebrow: `Work / ${work.length} cases`, h1: ['Things I ', 'built', ', and why they exist.'], lede: 'MiSalaTV, Rate Me! and CatchMe are open source. Client projects are described by what was built and how, never by who it was for.', product: 'My product', client: 'Client work' },
+  es: { title: 'Proyectos — Eduardo Fortuny', desc: 'Productos que construyo y lanzo, y el tipo de trabajo que hago para clientes.', eyebrow: `Proyectos / ${work.length} casos`, h1: ['Cosas que ', 'construí', ', y por qué existen.'], lede: 'MiSalaTV, Rate Me! y CatchMe son de código abierto. Los proyectos de clientes se describen por lo que se construyó y cómo, nunca por para quién.', product: 'Producto propio', client: 'Para cliente' },
 }[lang];
 ---
 
@@ -24,19 +25,19 @@ const c = {
 
   <section class="band t-light"><div class="wrap list">
     {work.map((w, i) => (
-      <a class="row reveal" href={href(lang, `/work/${w.slug}/`)}>
+      <article class="row reveal">
         <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
         <div class="txt">
           <span class="eyebrow">{w.data.kind === 'product' ? c.product : c.client} · {w.data.years}</span>
-          <h2>{w.data.title}</h2>
+          <h2><a href={href(lang, `/work/${w.slug}/`)}>{w.data.title}</a></h2>
           <p class="muted">{w.data.summary}</p>
           <TechList lang items={w.data.languages} />
           <TechList items={w.data.stack.slice(0, 5)} />
         </div>
         <div class="vis">
-          {w.data.cover ? <img src={w.data.cover} alt="" loading="lazy" /> : diagrams[w.slug] ? <Diagram compact {...diagrams[w.slug]} /> : null}
+          {w.data.kind === 'product' ? <Stage slug={w.slug} lang={lang} /> : diagrams[w.slug] ? <Diagram compact {...diagrams[w.slug]} /> : null}
         </div>
-      </a>
+      </article>
     ))}
   </div></section>
 </Base>
@@ -45,15 +46,18 @@ const c = {
   .top { max-width: 980px; margin-left: auto; margin-right: auto; }
   .top h1 { margin: 16px 0 20px; }
   .row { display: grid; grid-template-columns: 60px 1fr 380px; gap: 28px; align-items: center; padding: 32px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .row { position: relative; }
+  .row h2 a { text-decoration: none; }
+  .row h2 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .row :global(.toggle) { z-index: 2; }
   .row:last-child { border-bottom: 1px solid var(--line); }
   .row:hover { color: var(--ink); }
   .row:hover h2 { color: var(--accent); }
   .n { font-size: .85rem; color: var(--accent); align-self: start; padding-top: 6px; }
   .txt h2 { margin: 8px 0 10px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); transition: color .15s; }
   .txt p { max-width: 56ch; }
-  .vis { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--card); aspect-ratio: 16 / 10; display: grid; place-items: center; transition: transform .25s; }
+  .vis { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; transition: transform .25s; }
   .row:hover .vis { transform: rotate(-1deg) scale(1.02); }
-  .vis img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .vis :global(.diagram) { width: 100%; }
   @media (max-width: 900px) { .row { grid-template-columns: 1fr; gap: 14px; } .n { padding: 0; } }
 </style>

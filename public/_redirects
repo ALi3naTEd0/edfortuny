@@ -1,0 +1,4 @@
+/blog / 302
+/blog/* / 302
+/en/blog /en/ 302
+/en/blog/* /en/ 302

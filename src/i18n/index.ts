@@ -24,18 +24,10 @@ export async function getWork(lang: Lang) {
   return all.map((e) => ({ ...e, slug: slugOf(e.id) })).sort((a, b) => a.data.order - b.data.order);
 }
 
-export async function getPosts(lang: Lang) {
-  const all = await getCollection('blog', (e) => e.id.startsWith(`${lang}/`) && !e.data.draft);
-  return all.map((e) => ({ ...e, slug: slugOf(e.id) })).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-}
-
-export const dateFmt = (lang: Lang, d: Date) =>
-  new Intl.DateTimeFormat(lang === 'es' ? 'es-MX' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
-
 export const ui = {
   en: {
     skip: 'Skip to content',
-    nav: { work: 'Work', services: 'Services', writing: 'Writing' },
+    nav: { work: 'Work', services: 'Services', contact: 'Contact' },
     available: 'Available',
     switchLabel: 'Leer en español',
     footEyebrow: 'Next step',
@@ -44,12 +36,13 @@ export const ui = {
     footCta: 'Message me on WhatsApp',
     footFine: 'Mérida, Yucatán, Mexico',
     footBuilt: 'Built with Astro · static · no trackers',
+    still: 'Pause animations', moving: 'Play animations',
     titleDefault: 'Eduardo Fortuny — Independent IT & software consultant',
     descDefault: 'I build and ship software end to end and automate the busywork. Go, Python, Svelte, Flutter, Cloudflare, CI/CD and AI automation. Mérida, Mexico.',
   },
   es: {
     skip: 'Saltar al contenido',
-    nav: { work: 'Proyectos', services: 'Servicios', writing: 'Blog' },
+    nav: { work: 'Proyectos', services: 'Servicios', contact: 'Contacto' },
     available: 'Disponible',
     switchLabel: 'Read in English',
     footEyebrow: 'Siguiente paso',
@@ -58,6 +51,7 @@ export const ui = {
     footCta: 'Escríbeme por WhatsApp',
     footFine: 'Mérida, Yucatán, México',
     footBuilt: 'Hecho con Astro · estático · sin rastreadores',
+    still: 'Pausar animaciones', moving: 'Activar animaciones',
     titleDefault: 'Eduardo Fortuny — Consultor independiente de TI y software',
     descDefault: 'Construyo software de punta a punta y automatizo el trabajo repetitivo. Go, Python, Svelte, Flutter, Cloudflare, CI/CD y automatización con IA. Mérida, México.',
   },

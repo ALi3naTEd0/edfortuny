@@ -27,7 +27,7 @@ const zones = nodes.filter((n) => n.kind === 'zone');
 const boxes = nodes.filter((n) => n.kind !== 'zone');
 ---
 
-<figure class:list={['diagram', { compact }]}>
+<figure class:list={['diagram', { compact }]} data-stage>
   <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title}>
     <title>{title}</title>
     <defs>
@@ -42,9 +42,10 @@ const boxes = nodes.filter((n) => n.kind !== 'zone');
         </g>
       );
     })}
-    {paths.map((p) => (
+    {paths.map((p, i) => (
       <g>
         <path d={p.d} class:list={['wire', { dashed: p.dashed }]} marker-end="url(#arw)" />
+        <circle r="4.5" class="pkt" style={`offset-path: path('${p.d}'); animation-delay: ${-i * 0.7}s`} />
         {p.label && <text x={p.lx} y={p.ly} class="el" text-anchor={p.horiz ? 'middle' : 'start'}>{p.label}</text>}
       </g>
     ))}
@@ -75,6 +76,11 @@ const boxes = nodes.filter((n) => n.kind !== 'zone');
   .s { font: 400 11.5px var(--mono); fill: var(--muted); }
   .wire { fill: none; stroke: var(--muted); stroke-width: 1.4; }
   .wire.dashed { stroke: var(--accent); stroke-dasharray: 6 5; animation: flow 1.2s linear infinite; }
+  .pkt { fill: var(--accent); opacity: 0; offset-rotate: 0deg; animation: packet 2.8s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .box.hub { animation: hub 2.8s ease-in-out infinite; }
+  .diagram:not(.on) :is(.pkt, .hub, .wire) { animation-play-state: paused; }
+  @keyframes packet { 0% { offset-distance: 0%; opacity: 0; } 12%, 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes hub { 50% { stroke-width: 3.2; } }
   .ah { fill: var(--muted); }
   .el { font: 500 10.5px var(--mono); fill: var(--ink-2); paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
   .compact .el { stroke: var(--paper); }

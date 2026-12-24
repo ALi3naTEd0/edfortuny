@@ -3,7 +3,7 @@ title: Plataforma de membresías para un club privado
 summary: Cuentas, ocho niveles de membresía con cobro mensual, cambios de plan al instante y verificación de identidad, para un club que quería manejar sus membresías en línea.
 kind: client
 years: "2026"
-order: 4
+order: 6
 languages: [TypeScript]
 stack: [Next.js, React, Supabase, PostgreSQL, Mercado Pago, MCP, Tailwind CSS, Vercel, Cloudflare, Resend, Stripe]
 role: "Arquitectura y desarrollo completo"

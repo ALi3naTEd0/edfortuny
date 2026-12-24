@@ -1,0 +1,150 @@
+---
+// The animated scene of each product: real screens (or, for CatchMe, a drawing of how its engine works).
+// Everything inside .canvas is sized in cqw, so the same scene works in a thumbnail and in a page header.
+// It moves only while it is on screen (.on, set in Base.astro) and stays complete when motion is off.
+import type { Lang } from '../i18n';
+interface Props { slug: string; lang: Lang; wide?: boolean; named?: boolean }
+const { slug, lang, wide = false, named = false } = Astro.props;
+const es = lang === 'es';
+const t = {
+  misalatv: es ? 'Demostración de MiSalaTV: empieza una película en la tele, aparece con su título y calidad, y al terminar queda en Trakt y Simkl' : 'MiSalaTV demo: a film starts on the TV, shows up with its title and quality, and lands on Trakt and Simkl when it ends',
+  finanzas: es ? 'Finanzas en el celular: cuánto se puede gastar hoy, en tres de sus temas, con datos inventados' : 'Finanzas on the phone: how much can be spent today, in three of its looks, with invented data',
+  rateme: es ? 'Rate Me! en el celular: la colección y varios álbumes, cada uno con el color de su portada' : 'Rate Me! on the phone: the collection and several albums, each in the colour of its cover',
+  misat: es ? 'MiSAT con tres ejemplos inventados: al corriente, con una declaración pendiente y con años atrasados' : 'MiSAT with three invented examples: up to date, one return due, and years behind',
+  catchme: es ? 'Dibujo de una descarga en CatchMe: avanza en partes, se corta la conexión y sigue donde iba' : 'Drawing of a CatchMe download: it moves in parts, the connection drops, and it carries on where it was',
+}[slug];
+const cm = es
+  ? { note: 'así trabaja el motor', parts: 'Un archivo, ocho partes a la vez', s: ['Descargando', 'Sin conexión · progreso guardado', 'Retomando donde iba', 'Listo'] }
+  : { note: 'how the engine works', parts: 'One file, eight parts at once', s: ['Downloading', 'Connection lost · progress saved', 'Resuming where it was', 'Done'] };
+const parts = [0, 6, 2, 9, 4, 11, 1, 7];
+---
+
+<div class:list={['stage', slug, { wide }]} data-stage style={named ? `view-transition-name: stage-${slug}` : undefined}>
+  {slug === 'misalatv' ? (
+    <div class="video">
+      <video muted loop playsinline preload="none" poster="/img/misalatv-poster.webp" width="1280" height="720" aria-label={t} data-src="/img/misalatv-demo.mp4"></video>
+      <button type="button" class="toggle" data-play={es ? 'Reproducir' : 'Play'} data-pause={es ? 'Pausar' : 'Pause'} aria-label={es ? 'Reproducir' : 'Play'}><span aria-hidden="true"></span></button>
+    </div>
+  ) : (
+    <div class="canvas" role="img" aria-label={t}>
+      {slug === 'finanzas' && <>
+        <div class="ph l"><img src="/img/finanzas-days-dark.webp" alt="" loading="lazy" width="600" height="1298" /></div>
+        <div class="ph r"><img src="/img/finanzas-bills.webp" alt="" loading="lazy" width="600" height="1298" /></div>
+        <div class="ph c"><img src="/img/finanzas-signal-light.webp" alt="" loading="lazy" width="600" height="1298" /><img class="alt" src="/img/finanzas-signal-dark.webp" alt="" loading="lazy" width="600" height="1298" /></div>
+      </>}
+      {slug === 'rateme' && <>
+        <div class="ph l"><img src="/img/rateme-phone-collection.webp" alt="" loading="lazy" width="600" height="1298" /></div>
+        <div class="ph c"><img src="/img/rateme-phone-album.webp" alt="" loading="lazy" width="600" height="1298" /><img class="two" src="/img/rateme-phone-yellow.webp" alt="" loading="lazy" width="600" height="1298" /><img class="three" src="/img/rateme-phone-red.webp" alt="" loading="lazy" width="600" height="1298" /></div>
+      </>}
+      {slug === 'misat' && ['ana', 'luis', 'rosa'].map((n) => (
+        <div class:list={['col', n]}><div class="ph"><img src={`/img/misat-${n}.webp`} alt="" loading="lazy" width="390" height="800" /></div></div>
+      ))}
+      {slug === 'catchme' && (
+        <div class="win">
+          <div class="wbar"><i></i><i></i><i></i><span>CatchMe · {cm.note}</span></div>
+          <div class="wbody">
+            <div class="file"><img src="/img/catchme-icon.png" alt="" width="64" height="64" /><div><b>archlinux-x86_64.iso</b><small>{cm.parts}</small></div><span class="pct"></span></div>
+            <div class="parts">{parts.map((d) => <i style={`--d:${d}`}><b></b></i>)}</div>
+            <div class="state">{cm.s.map((s, i) => <span class={`s${i}`}>{s}</span>)}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  )}
+</div>
+
+<style>
+  @property --pct { syntax: '<integer>'; inherits: false; initial-value: 100; }
+
+  .stage { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: inherit; width: 100%; }
+  .canvas { container-type: inline-size; position: relative; width: 100%; align-self: stretch; overflow: hidden; }
+  .canvas::before { content: ''; display: block; height: 75cqw; }
+  .wide .canvas { width: min(100%, 760px); }
+  .stage:not(.on) *, .stage:not(.on) { animation-play-state: paused !important; }
+
+  .ph { position: absolute; width: 29cqw; border-radius: 3.6cqw; overflow: hidden; border: .8cqw solid #08090a; background: #08090a; box-shadow: 0 3cqw 6cqw -1.5cqw rgba(0, 0, 0, .55); transition: transform 1.1s cubic-bezier(.2, .9, .25, 1.05), opacity .5s; }
+  .ph img { display: block; width: 100%; height: auto; border-radius: 2.9cqw; }
+  .ph img + img { position: absolute; inset: 0; opacity: 0; }
+
+  /* Finanzas: three phones open like a hand of cards; the front one goes from day to night. */
+  .finanzas { background: radial-gradient(circle at 50% 40%, #1f7a5c, #0c2a22 75%); }
+  .finanzas .ph { left: 35.5cqw; top: calc(50% - 30.5cqw); transform-origin: 50% 110%; transform: translateY(30cqw); opacity: 0; }
+  .finanzas.in .ph { opacity: 1; }
+  .finanzas.in .c { transform: none; }
+  .finanzas.in .l { transform: translate(-25cqw, 5cqw) rotate(-9deg); transition-delay: .15s; }
+  .finanzas.in .r { transform: translate(25cqw, 5cqw) rotate(9deg); transition-delay: .25s; }
+  .finanzas .alt { animation: night 9s ease-in-out infinite; }
+  @keyframes night { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* Rate Me!: the stage takes the colour of each album, like the app does. */
+  .rateme { background: #3d78a8; animation: tint 12s ease-in-out infinite; }
+  .rateme .l { left: 18cqw; top: calc(50% - 26cqw); transform: translate(-30cqw, 6cqw) rotate(-14deg); opacity: 0; }
+  .rateme .c { width: 31cqw; left: 48cqw; top: calc(50% - 34cqw); transform: translate(30cqw, 6cqw) rotate(12deg); opacity: 0; }
+  .rateme.in .ph { opacity: 1; }
+  .rateme.in .l { transform: rotate(-6deg); }
+  .rateme.in .c { transform: rotate(3deg); transition-delay: .12s; }
+  .rateme .two { animation: two 12s ease-in-out infinite; }
+  .rateme .three { animation: three 12s ease-in-out infinite; }
+  @keyframes tint { 0%, 28% { background: #3d78a8; } 35%, 61% { background: #c4b51e; } 68%, 93% { background: #b51c0e; } 100% { background: #3d78a8; } }
+  @keyframes two { 0%, 28% { opacity: 0; } 35%, 68% { opacity: 1; } 69%, 100% { opacity: 0; } }
+  @keyframes three { 0%, 61% { opacity: 0; } 68%, 93% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* MiSAT: one column per answer (fine, something due, behind), as in the app. */
+  .misat { background: linear-gradient(90deg, #2440d8 50%, #d6046b 50%); }
+  .misat .canvas::before { display: none; }
+  .misat .canvas { background: #f3f1ea; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .misat.wide .canvas { background: none; }
+  .misat .col { position: relative; min-height: 75cqw; }
+  .misat .col::before { content: ''; position: absolute; inset: 0; background: var(--c); transform: scaleY(0); transform-origin: bottom; transition: transform .8s cubic-bezier(.7, 0, .2, 1) var(--w); }
+  .misat .ana { --c: #2440d8; --w: 0s; --y: -25cqw; } .misat .luis { --c: #ffc928; --w: .12s; --y: -32cqw; } .misat .rosa { --c: #d6046b; --w: .24s; --y: -21cqw; }
+  .misat .ph { width: 27cqw; left: 3.1cqw; top: calc(50% + var(--y)); transform: translateY(70cqw); transition-delay: calc(var(--w) + .35s); }
+  .misat.in .col::before { transform: none; }
+  .misat.in .ph { transform: none; }
+  .misat .col { animation: bob 7s ease-in-out calc(var(--w) * -14) infinite; }
+  .misat .col::before { inset: -3cqw 0; }
+  @keyframes bob { 50% { transform: translateY(-1.6cqw); } }
+
+  /* CatchMe: eight parts fill, the connection drops, they carry on. */
+  .catchme { background: radial-gradient(circle at 20% 10%, #2f6fb0, #10233a 70%); }
+  .win { position: absolute; left: 8cqw; right: 8cqw; top: calc(50% - 24cqw); border-radius: 2.4cqw; overflow: hidden; background: #1e1e1e; color: #f4f4f4; box-shadow: 0 4cqw 8cqw -2cqw rgba(0, 0, 0, .6); font-family: var(--sans); transform: translateY(12cqw) scale(.94); opacity: 0; transition: transform .9s cubic-bezier(.2, .9, .25, 1.05), opacity .5s; }
+  .catchme.in .win { transform: none; opacity: 1; }
+  .wbar { display: flex; align-items: center; gap: 1.1cqw; padding: 1.8cqw 2.2cqw; background: #2a2a2a; }
+  .wbar i { width: 1.7cqw; height: 1.7cqw; border-radius: 50%; background: #555; }
+  .wbar span { margin-left: 1.4cqw; font: 500 2.3cqw var(--mono); color: #b9b9b9; }
+  .wbody { padding: 4cqw; }
+  .file { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2.4cqw; }
+  .file img { width: 9cqw; height: 9cqw; border-radius: 2cqw; }
+  .file b { display: block; font-size: 3.3cqw; line-height: 1.25; }
+  .file small { font-size: 2.4cqw; color: #b9b9b9; }
+  .pct { font: 600 5.4cqw var(--mono); color: #64b5f6; animation: pct 12s linear infinite; counter-reset: p var(--pct); }
+  .pct::after { content: counter(p) '%'; }
+  .parts { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1cqw; margin: 4.5cqw 0 3.6cqw; }
+  .parts i { height: 13cqw; border-radius: 1.2cqw; background: #333; overflow: hidden; }
+  .parts b { display: block; height: 100%; background: linear-gradient(#64b5f6, #2f86d6); transform-origin: bottom; animation: part 12s linear infinite, drop 12s linear infinite; --a: calc(.38 + var(--d) * .028); }
+  .state { position: relative; height: 4cqw; font-size: 2.7cqw; font-weight: 600; }
+  .state span { position: absolute; inset: 0; opacity: 0; }
+  .s0 { color: #9ccdf7; animation: s0 12s steps(1) infinite; } .s1 { color: #ffc46b; animation: s1 12s steps(1) infinite; } .s2 { color: #9ccdf7; animation: s2 12s steps(1) infinite; }
+  .state .s3 { color: #7fd88a; opacity: 1; animation: s3 12s steps(1) infinite; }
+  @keyframes pct { 0% { --pct: 0; } 34%, 50% { --pct: 53; } 82%, 100% { --pct: 100; } }
+  @keyframes part { 0% { transform: scaleY(0); } 34%, 50% { transform: scaleY(var(--a)); } 82%, 100% { transform: none; } }
+  @keyframes drop { 0%, 33.9% { filter: none; } 34%, 49.9% { filter: grayscale(1) brightness(.75); } 50%, 100% { filter: none; } }
+  @keyframes s0 { 0% { opacity: 1; } 34%, 100% { opacity: 0; } }
+  @keyframes s1 { 0% { opacity: 0; } 34% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes s2 { 0% { opacity: 0; } 50% { opacity: 1; } 82%, 100% { opacity: 0; } }
+  @keyframes s3 { 0% { opacity: 0; } 82%, 100% { opacity: 1; } }
+
+  /* MiSalaTV: its own demo video. */
+  .misalatv { background: #020807; }
+  .video { position: relative; width: 100%; }
+  .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .toggle { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: rgba(10, 12, 11, .72); color: #fff; cursor: pointer; transition: background .15s, color .15s; }
+  .toggle:hover { background: var(--lime); color: var(--lime-ink); }
+  .toggle span { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: currentColor; margin-left: 3px; }
+  .toggle.playing span { width: 12px; height: 14px; border: solid currentColor; border-width: 0 4px; margin: 0; }
+
+  @media (scripting: none) {
+    .ph, .win { opacity: 1 !important; transform: none !important; }
+    .finanzas .l { transform: translate(-25cqw, 5cqw) rotate(-9deg) !important; } .finanzas .r { transform: translate(25cqw, 5cqw) rotate(9deg) !important; }
+    .misat .col::before { transform: none; } .toggle { display: none; }
+  }
+</style>

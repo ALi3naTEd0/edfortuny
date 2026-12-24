@@ -14,7 +14,7 @@ const { title = t.titleDefault, description = t.descDefault } = Astro.props;
 const nav = [
   { href: href(lang, '/work/'), label: t.nav.work },
   { href: href(lang, '/#services'), label: t.nav.services },
-  { href: href(lang, '/blog/'), label: t.nav.writing },
+  { href: '#contact', label: t.nav.contact },
 ];
 const linkedin = 'https://www.linkedin.com/in/eduardo-antonio-fortuny-ruvalcaba-a7296391/';
 const whatsapp = 'https://wa.me/529991781240';
@@ -29,6 +29,7 @@ const esPath = lang === 'es' ? path : alt.path;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>if (localStorage.getItem("still") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("still");</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -65,7 +66,7 @@ const esPath = lang === 'es' ? path : alt.path;
     <main id="main">
       <slot />
     </main>
-    <footer class="site band t-light">
+    <footer id="contact" class="site band t-light">
       <div class="wrap">
         <div class="big">
           <p class="eyebrow">{t.footEyebrow}</p>
@@ -79,7 +80,7 @@ const esPath = lang === 'es' ? path : alt.path;
         </div>
         <div class="fine">
           <span>© {new Date().getFullYear()} Eduardo Fortuny · {t.footFine}</span>
-          <span class="mono">{t.footBuilt}</span>
+          <span class="mono">{t.footBuilt} · <button type="button" id="motion" data-still={t.still} data-moving={t.moving}>{t.still}</button></span>
         </div>
       </div>
     </footer>
@@ -93,6 +94,44 @@ const esPath = lang === 'es' ? path : alt.path;
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       }, { rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Project scenes: .in plays the entrance once, .on keeps them moving only while they are on screen.
+      const root = document.documentElement;
+      const still = () => root.classList.contains('still');
+      const videos = new Map<Element, { video: HTMLVideoElement; stopped: boolean }>();
+      const play = (v: HTMLVideoElement) => { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); };
+      const stages = document.querySelectorAll<HTMLElement>('[data-stage]');
+      const so = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          e.target.classList.toggle('on', e.isIntersecting);
+          if (e.isIntersecting) e.target.classList.add('in');
+          const s = videos.get(e.target);
+          if (s && !e.isIntersecting) s.video.pause();
+          else if (s && !s.stopped && !still()) play(s.video);
+        }
+      }, { threshold: 0.2 });
+      stages.forEach((el) => {
+        const video = el.querySelector('video'), btn = el.querySelector<HTMLButtonElement>('.toggle');
+        if (video && btn) {
+          const s = { video, stopped: false };
+          videos.set(el, s);
+          const paint = () => { btn.classList.toggle('playing', !video.paused); btn.ariaLabel = (video.paused ? btn.dataset.play : btn.dataset.pause)!; };
+          video.addEventListener('play', paint);
+          video.addEventListener('pause', paint);
+          btn.addEventListener('click', () => { s.stopped = !video.paused; if (video.paused) play(video); else video.pause(); });
+        }
+        so.observe(el);
+      });
+      const motion = document.getElementById('motion')!;
+      const label = () => { motion.textContent = (still() ? motion.dataset.moving : motion.dataset.still)!; };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) motion.hidden = true;
+      motion.addEventListener('click', () => {
+        const on = root.classList.toggle('still');
+        localStorage.setItem('still', on ? '1' : '0');
+        videos.forEach((s, el) => { if (on) s.video.pause(); else if (el.classList.contains('on') && !s.stopped) play(s.video); });
+        label();
+      });
+      label();
     </script>
   </body>
 </html>
@@ -117,12 +156,17 @@ const esPath = lang === 'es' ? path : alt.path;
   .icon-link { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink-2); text-decoration: none; transition: color .15s, border-color .15s; }
   .icon-link:hover { color: #0a66c2; border-color: #0a66c2; }
   @media (max-width: 720px) { .name { display: none; } .ctat { display: none; } .cta { padding: 9px; } }
+  @media (max-width: 560px) { .nl[href='#contact'] { display: none; } }
   @media (max-width: 440px) { nav { gap: 10px; font-size: .86rem; } .icon-link { display: none; } }
+
+  @media (max-width: 350px) { .bar { padding: 0 14px; gap: 8px; } nav { gap: 7px; font-size: .8rem; } .lang a { padding: 4px 7px; } }
 
   footer.site { padding: 0; border-top: 1px solid var(--line); }
   footer.site .big { padding: clamp(64px, 9vw, 112px) 0 56px; }
   footer.site h2 { font-size: clamp(2.2rem, 5.4vw, 4.6rem); max-width: 17ch; }
   footer.site .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 20px 0 28px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  #motion { font: inherit; color: inherit; background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  #motion:hover { color: var(--accent); }
   .fine .mono { font-size: .75rem; }
 </style>

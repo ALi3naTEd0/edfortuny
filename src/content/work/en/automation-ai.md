@@ -3,7 +3,7 @@ title: Automation and AI agents
 summary: Self-hosted workflows that send the right message to WhatsApp at the right time, and teams of AI agents coordinated by an orchestrator.
 kind: client
 years: "2025–2026"
-order: 6
+order: 8
 stack: [n8n, Podman, WhatsApp, Claude, respond.io]
 role: "Design, hosting, training"
 facts:

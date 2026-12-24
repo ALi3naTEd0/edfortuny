@@ -3,9 +3,9 @@ title: CatchMe
 summary: A desktop download manager that pauses, resumes and survives restarts, with installers for Linux, Windows and macOS.
 kind: product
 years: "2025–2026"
-order: 2
+order: 5
 languages: [Go, Dart]
-stack: [Flutter, WebSocket, GitHub Actions, AppImage, Inno Setup]
+stack: [Flutter, WebSocket, Linux, Windows, macOS, GitHub Actions, AppImage, Inno Setup]
 repo: https://github.com/ALi3naTEd0/CatchMe
 cover: /img/catchme.webp
 coverAlt: "CatchMe on macOS: downloads view with a link field and engine connected"

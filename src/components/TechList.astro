@@ -1,27 +1,39 @@
 ---
-// Technology names with their logo. "lang" marks the programming languages, shown stronger than the rest of the stack.
-import { iconOf } from '../data/tech';
+// Technology names with their logo in full colour. "lang" marks the programming languages, shown larger than the rest of the stack.
+import { iconOf, isWordmark } from '../data/tech';
 interface Props { items: string[]; lang?: boolean; label?: string }
 const { items, lang = false, label } = Astro.props;
 ---
 
 {items.length > 0 && (
-  <ul class:list={['tags', 'tech', { langs: lang }]} aria-label={label}>
+  <ul class:list={['tech', { langs: lang }]} aria-label={label}>
     {items.map((name) => {
-      const path = iconOf(name);
-      // Go's logo is the word itself, so the name stays for screen readers only.
-      const wordmark = name === 'Go';
-      return <li class:list={{ wordmark }}>{path && <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={path} /></svg>}{wordmark ? <span class="sr">{name}</span> : name}</li>;
+      const src = iconOf(name);
+      const word = isWordmark(name);
+      return (
+        <li class:list={{ word, bare: !src }}>
+          {src && <span class="tile"><img src={src} alt={word ? name : ''} width="24" height="24" loading="lazy" /></span>}
+          {!word && <span>{name}</span>}
+        </li>
+      );
     })}
   </ul>
 )}
 
 <style>
-  .tech li { display: inline-flex; align-items: center; gap: 6px; }
-  .tech svg { width: 13px; height: 13px; flex: none; }
-  .langs { gap: 8px 16px; margin-bottom: 12px; }
-  .langs li { padding: 0; border: 0; background: none; gap: 8px; font-family: var(--sans); font-weight: 600; font-size: .95rem; color: var(--ink); }
-  .langs svg { width: 20px; height: 20px; }
-  .langs .wordmark svg { width: 40px; height: 40px; margin: -10px 0; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tech { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .tech li { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 3px 11px 3px 3px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--card) 70%, transparent); color: var(--ink-2); font-size: .82rem; font-weight: 500; transition: transform .2s, border-color .2s; }
+  .tech li:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .tech .bare { padding-left: 11px; }
+  .tech .word { padding-right: 3px; }
+  /* Always white: several logos are black and were drawn for a light background. */
+  .tile { display: grid; place-items: center; height: 26px; min-width: 26px; padding: 4px; border-radius: 7px; background: #fff; box-shadow: inset 0 0 0 1px rgba(18, 19, 15, .08); }
+  .tile img { width: 18px; height: 18px; object-fit: contain; }
+  .word .tile img { width: 40px; }
+  .langs { gap: 10px; margin-bottom: 12px; }
+  .langs li { padding: 4px 16px 4px 4px; border-radius: 13px; font-weight: 650; font-size: 1rem; color: var(--ink); }
+  .langs .word { padding-right: 4px; }
+  .langs .tile { height: 38px; min-width: 38px; border-radius: 10px; }
+  .langs .tile img { width: 26px; height: 26px; }
+  .langs .word .tile img { width: 58px; }
 </style>

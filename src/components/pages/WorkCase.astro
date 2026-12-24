@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Diagram from '../Diagram.astro';
+import Stage from '../Stage.astro';
 import TechList from '../TechList.astro';
 import { diagramsFor } from '../../data/diagrams';
 import { getWork, href, type Lang } from '../../i18n';
@@ -30,8 +31,8 @@ const c = {
       <p class="lede">{d.summary}</p>
     </header>
       <div class="visual">
-          {d.cover ? (
-            <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>{d.title}</span></div><img src={d.cover} alt={d.coverAlt ?? ''} /></div>
+          {d.kind === 'product' ? (
+            <div class="frame"><Stage wide named slug={entry.slug} lang={lang} /></div>
           ) : diagram ? (
             <Diagram {...diagram} />
           ) : null}
@@ -85,8 +86,8 @@ const c = {
   .meta .links { display: flex; flex-wrap: wrap; gap: 10px; border: 0; padding-top: 18px; }
   .meta .btn { padding: 10px 16px; font-size: .9rem; }
   .note { font-size: .74rem; color: var(--muted); margin-top: 14px; }
-  .frame img { width: 100%; }
   .prose :global(img) { border-radius: 12px; border: 1px solid var(--line); margin: 1.6em 0; background: var(--card); }
+  .prose :global(img[src*="misat-guia"]) { max-width: 320px; }
   .prose :global(h2:first-child) { margin-top: 0; }
   .next { display: block; text-decoration: none; color: var(--ink); }
   .next .wrap { display: grid; gap: 6px; }

@@ -3,7 +3,7 @@ title: Operations apps for a farm
 summary: Cross-platform tools to register crop batches and track product in and out by batch and site, with exports and sync that work for field and office teams.
 kind: client
 years: "2025–2026"
-order: 5
+order: 7
 languages: [Python]
 stack: [Flet, Tkinter, pandas, matplotlib, GitHub API, GitHub Actions, Asana]
 role: "Apps, sync design, Asana rollout"

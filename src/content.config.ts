@@ -13,6 +13,7 @@ const work = defineCollection({
     order: z.number(),
     repo: z.string().url().optional(),
     site: z.string().url().optional(),
+    stores: z.array(z.object({ id: z.enum(['microsoft', 'chrome', 'firefox', 'aur', 'fdroid', 'flathub']), url: z.string().url() })).default([]),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     icon: z.string().optional(),

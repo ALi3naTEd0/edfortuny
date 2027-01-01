@@ -5,7 +5,8 @@ import { diagramsFor } from '../../data/diagrams';
 import { getWork, href, type Lang } from '../../i18n';
 import TechList from '../TechList.astro';
 import Stage from '../Stage.astro';
-import { strip, iconOf, isWordmark } from '../../data/tech';
+import Stores from '../Stores.astro';
+import { strip } from '../../data/strip';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -24,7 +25,7 @@ const copy = {
     term: { location: 'location', time: 'local time', building: 'building', studying: 'studying', driver: 'daily driver', open: 'open to', beta: 'public beta', study: 'Software Engineering, Hybridge', openTo: 'client projects · the right remote role', work: '· working hours', later: '· replies next morning' },
     stackLabel: 'Technologies I use', langs: 'Languages', visit: 'Website',
     w1: ['Selected work · 01', "The product I'm ", 'building', '2026 → now · open source'],
-    featText: 'Everything you watch on the TV, the phone or the browser, logged by itself into one history that lives on your own computer. Now with its own Android TV and phone apps, and it updates itself.',
+    featText: 'Everything you watch on the TV, the phone or the browser, logged by itself into one history that lives on your own computer. With its own Android TV and phone apps, an extension for the browser, and a place in the Microsoft Store.',
     credit: 'Demo data. Film: Sintel © Blender Foundation, CC BY 3.0', readCase: 'Read the case', source: 'Source',
     w2: ['Selected work · 02', 'More things I ', 'build', 'Rate Me! is open source'],
     w3: ['Selected work · 03', 'For ', 'clients', 'names withheld, architecture shown'],
@@ -52,7 +53,7 @@ const copy = {
     term: { location: 'ubicación', time: 'hora local', building: 'construyendo', studying: 'estudiando', driver: 'uso diario', open: 'abierto a', beta: 'beta pública', study: 'Ing. de Software, Hybridge', openTo: 'proyectos con clientes · el empleo remoto adecuado', work: '· en horario', later: '· respondo mañana' },
     stackLabel: 'Tecnologías que uso', langs: 'Lenguajes', visit: 'Sitio',
     w1: ['Proyectos · 01', 'El producto que estoy ', 'construyendo', '2026 → hoy · código abierto'],
-    featText: 'Todo lo que ves en la tele, el celular o el navegador queda registrado solo, en un historial que vive en tu propia computadora. Ahora con apps propias para Android TV y celular, y se actualiza solo.',
+    featText: 'Todo lo que ves en la tele, el celular o el navegador queda registrado solo, en un historial que vive en tu propia computadora. Con apps propias para Android TV y celular, extensión para el navegador y lugar en la Microsoft Store.',
     credit: 'Datos de demostración. Película: Sintel © Blender Foundation, CC BY 3.0', readCase: 'Ver el caso', source: 'Código',
     w2: ['Proyectos · 02', 'Otras cosas que ', 'construyo', 'Rate Me! es de código abierto'],
     w3: ['Proyectos · 03', 'Para ', 'clientes', 'sin nombres, con la arquitectura'],
@@ -92,7 +93,7 @@ const copy = {
       <dl>
         <div><dt>{copy.term.location}</dt><dd>Mérida, Yucatán <span class="muted">UTC−6</span></dd></div>
         <div><dt>{copy.term.time}</dt><dd><time id="clock" data-work={copy.term.work} data-later={copy.term.later}>--:--</time> <span class="muted" id="clock-note"></span></dd></div>
-        <div><dt>{copy.term.building}</dt><dd><a href={href(lang, '/work/misalatv/')}>MiSalaTV</a> <span class="pill">{copy.term.beta}</span></dd></div>
+        <div><dt>{copy.term.building}</dt><dd><a href={href(lang, '/work/misalatv/')}>misala.tv</a> <span class="pill">{copy.term.beta}</span></dd></div>
         <div><dt>{copy.term.studying}</dt><dd>{copy.term.study}</dd></div>
         <div><dt>{copy.term.driver}</dt><dd>Arch Linux · Hyprland</dd></div>
         <div><dt>{copy.term.open}</dt><dd><span class="ok">●</span> {copy.term.openTo}</dd></div>
@@ -101,16 +102,14 @@ const copy = {
     </aside>
   </section>
 
-  <div class="marquee t-lime" role="group" aria-label={copy.stackLabel}>
-    {strip.map((row, r) => (
-      <div class:list={['track', { back: r === 1 }]}>
-        {[0, 1].map((copyN) => (
-          <ul aria-hidden={copyN === 1 ? 'true' : undefined}>
-            {row.map((name) => <li><img src={iconOf(name)} alt={isWordmark(name) ? name : ''} class:list={{ wide: isWordmark(name) }} width="34" height="34" />{!isWordmark(name) && <span>{name}</span>}</li>)}
-          </ul>
-        ))}
-      </div>
-    ))}
+  <div class="tools" role="group" aria-label={copy.stackLabel}>
+    <div class="track">
+      {[0, 1].map((n) => (
+        <ul aria-hidden={n === 1 ? 'true' : undefined}>
+          {strip.map(([name, path]) => <li class:list={{ mark: name === 'Go' }}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={path} /></svg><span class:list={{ sr: name === 'Go' }}>{name}</span></li>)}
+        </ul>
+      ))}
+    </div>
   </div>
 
   <section id="work" class="band t-dark"><div class="wrap">
@@ -122,14 +121,15 @@ const copy = {
       <div class="feature-media">
         <div class="frame"><Stage slug="misalatv" lang={lang} named /></div>
         <p class="credit mono">{copy.credit}</p>
+        <Stores items={featured.data.stores} lang={lang} app={featured.data.title} />
       </div>
       <div class="feature-copy">
         <div class="title-row"><img src={featured.data.icon} alt="" width="44" height="44" /><h3>{featured.data.title}</h3></div>
         <p>{copy.featText}</p>
-        <dl class="facts">{featured.data.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
+        <dl class="facts">{featured.data.facts.slice(0, 2).map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
         <TechList lang items={featured.data.languages} label={copy.langs} />
         <TechList items={featured.data.stack} />
-        <p class="links"><a class="btn primary" href={href(lang, '/work/misalatv/')}>{copy.readCase} <span class="arr">→</span></a> {featured.data.site && <a href={featured.data.site}>{copy.visit}</a>} <a href={featured.data.repo}>{copy.source}</a></p>
+        <p class="links"><a class="btn primary" href={href(lang, '/work/misalatv/')}>{copy.readCase} <span class="arr">→</span></a> <a href={featured.data.site}>misala.tv</a> <a href={featured.data.repo}>{copy.source}</a></p>
       </div>
     </article>
   </div></section>
@@ -148,6 +148,7 @@ const copy = {
             <p>{p.data.summary}</p>
             <TechList lang items={p.data.languages} label={copy.langs} />
             <TechList items={p.data.stack.slice(0, 6)} />
+            <Stores items={p.data.stores} lang={lang} app={p.data.title} />
             <p class="links"><a class="btn primary cover" href={href(lang, `/work/${p.slug}/`)}>{copy.readCase}<span class="sr">: {p.data.title}</span> <span class="arr">→</span></a></p>
           </div>
           <div class="pstage"><Stage slug={p.slug} lang={lang} named /></div>
@@ -259,17 +260,18 @@ const copy = {
   @keyframes blink { 50% { opacity: 0; } }
   @media (max-width: 480px) { .term dl div { grid-template-columns: 96px 1fr; } }
 
-  .marquee { border-block: 1px solid var(--ink); background: var(--paper); overflow: hidden; padding: 22px 0; display: grid; gap: 14px; }
-  .track { display: flex; width: max-content; animation: scroll 70s linear infinite; }
-  .track.back { animation-direction: reverse; animation-duration: 80s; }
-  .track ul { display: flex; gap: 14px; padding: 0 14px 0 0; margin: 0; list-style: none; }
-  .track li { display: inline-flex; align-items: center; gap: 12px; height: 62px; padding: 0 20px 0 14px; border-radius: 16px; background: #fff; color: #12130f; font-weight: 650; font-size: 1.05rem; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 6px 14px -8px rgba(17, 20, 10, .45); transition: transform .2s; }
-  .track li:hover { transform: translateY(-4px) rotate(-1.5deg); }
-  .track img { width: 34px; height: 34px; object-fit: contain; }
-  .track img.wide { width: 70px; }
+  /* One quiet line in the ink of the page: it drifts slowly and fades out at the edges. */
+  .tools { border-block: 1px solid var(--line); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .track { display: flex; width: max-content; animation: drift 120s linear infinite; }
+  .track ul { display: flex; align-items: center; gap: 56px; padding: 30px 56px 30px 0; margin: 0; list-style: none; }
+  .track li { display: inline-flex; align-items: center; gap: 11px; color: var(--muted); font-size: .95rem; font-weight: 500; letter-spacing: -.005em; white-space: nowrap; transition: color .25s; }
+  .track li:hover { color: var(--ink); }
+  .track svg { width: 21px; height: 21px; flex: none; }
+  .track .mark { position: relative; }
+  .track .mark svg { width: 42px; height: 42px; margin-block: -11px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .marquee:hover .track { animation-play-state: paused; }
-  @keyframes scroll { to { transform: translateX(-50%); } }
+  .tools:hover .track { animation-play-state: paused; }
+  @keyframes drift { to { transform: translateX(-50%); } }
 
   .feature { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(28px, 4vw, 48px); align-items: center; }
   .credit { margin: 14px 0 0; font-size: .7rem; color: var(--muted); }

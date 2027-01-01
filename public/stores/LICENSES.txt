@@ -1,0 +1,2 @@
+Logos: gilbarbara/logos (CC0: Chrome, Firefox), Devicon (MIT: Arch Linux), Simple Icons (CC0: F-Droid, Flathub) and Microsoft (Microsoft Store).
+Each logo is a trademark of its owner, used only to name the store that carries the app.

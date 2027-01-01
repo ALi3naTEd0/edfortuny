@@ -1,6 +1,6 @@
 ---
 title: Rate Me!
-summary: Una app de código abierto para calificar álbumes canción por canción, organizarlos en listas y compartirlos. La 2.0 estrena diseño completo.
+summary: Una app de código abierto para calificar álbumes canción por canción, organizarlos en listas y compartirlos. Ya está en F-Droid y Flathub.
 kind: product
 years: "2024–2026"
 order: 3
@@ -8,12 +8,16 @@ languages: [Dart]
 stack: [Flutter, SQLite, Android, Flatpak, GitHub Actions]
 site: https://ali3nated0.github.io/RateMe/
 repo: https://github.com/ALi3naTEd0/RateMe
+stores:
+  - { id: fdroid, url: "https://f-droid.org/packages/com.ali3nated0.rateme/" }
+  - { id: flathub, url: "https://flathub.org/apps/io.github.ali3nated0.RateMe" }
 cover: /img/rateme-album.webp
 coverAlt: "Rate Me! 2.0: página de un álbum con el color de su portada y la calificación de cada canción"
 icon: /img/rateme-icon.png
 role: "Solo: diseño, código y versiones"
 facts:
   - { k: "Fuentes", v: "Apple Music, Spotify, Deezer, Discogs, Bandcamp" }
+  - { k: "Publicada en", v: "F-Droid · Flathub" }
   - { k: "Corre en", v: "Android · Linux · Windows · macOS" }
 ---
 
@@ -31,5 +35,7 @@ Rate Me! permite calificar cada canción de un álbum del 0 al 10 y ver una cali
 ## Cómo está hecha
 
 Un solo código en Flutter para Android, Linux, Windows y macOS, con los datos en SQLite. GitHub Actions corre las pruebas, arma los instaladores y prueba que la app abra en cada sistema antes de publicarla.
+
+Las dos tiendas de software libre la revisaron y aceptaron: F-Droid para Android y Flathub para Linux. Quien la instala desde ahí recibe cada versión nueva sin hacer nada.
 
 ![Colección en Rate Me! 2.0: portadas con su calificación, búsqueda y orden](/img/rateme-collection.webp)

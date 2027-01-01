@@ -1,0 +1,32 @@
+---
+// Where an app can be installed: one quiet button per store, with its logo.
+import type { Lang } from '../i18n';
+export interface Store { id: 'microsoft' | 'chrome' | 'firefox' | 'aur' | 'fdroid' | 'flathub'; url: string }
+interface Props { items: Store[]; lang: Lang; app: string }
+const { items, lang, app } = Astro.props;
+const names = { microsoft: 'Microsoft Store', chrome: 'Chrome Web Store', firefox: 'Firefox Add-ons', aur: 'Arch Linux (AUR)', fdroid: 'F-Droid', flathub: 'Flathub' };
+const what = lang === 'es'
+  ? { microsoft: 'Windows', chrome: 'Extensión', firefox: 'Extensión', aur: 'Linux', fdroid: 'Android', flathub: 'Linux' }
+  : { microsoft: 'Windows', chrome: 'Extension', firefox: 'Extension', aur: 'Linux', fdroid: 'Android', flathub: 'Linux' };
+---
+
+{items.length > 0 && (
+  <ul class="stores" aria-label={lang === 'es' ? `Dónde instalar ${app}` : `Where to install ${app}`}>
+    {items.map((s) => (
+      <li><a href={s.url}>
+        <span class="logo"><img src={`/stores/${s.id}.svg`} alt="" width="22" height="22" loading="lazy" /></span>
+        <span class="txt"><small>{what[s.id]}</small>{names[s.id]}</span>
+      </a></li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 18px 0 0; list-style: none; }
+  .stores a { position: relative; z-index: 2; display: flex; align-items: center; gap: 11px; min-height: 50px; padding: 6px 16px 6px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .stores a:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-2px); }
+  .logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 1px rgba(18, 19, 15, .08); }
+  .logo img { width: 22px; height: 22px; object-fit: contain; }
+  .txt { display: grid; font-size: .9rem; font-weight: 600; line-height: 1.2; }
+  .txt small { font-family: var(--mono); font-size: .64rem; font-weight: 400; letter-spacing: .06em; color: var(--muted); }
+</style>

@@ -18,9 +18,3 @@ export const iconOf = (name: string): string | undefined => icons[name] && `/tec
 
 /** Logos that already spell the name, so the name is not repeated next to them. */
 export const isWordmark = (name: string) => name === 'Go' || name === 'PWA';
-
-/** The two moving rows on the home page: tools I actually use. */
-export const strip = [
-  ['Claude', 'Go', 'Python', 'TypeScript', 'Kotlin', 'Dart', 'Svelte', 'Flutter', 'React', 'Preact', 'Next.js', 'Tailwind CSS', 'Astro', 'SQLite', 'PostgreSQL', 'Supabase'],
-  ['Mercado Pago', 'Stripe', 'Resend', 'Cloudflare', 'Vercel', 'GitHub Actions', 'Docker', 'Podman', 'MCP', 'n8n', 'WhatsApp', 'Asana', 'Android', 'Windows', 'Linux', 'macOS', 'Google Workspace'],
-];

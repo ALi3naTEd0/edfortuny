@@ -11,8 +11,8 @@ const { lang } = Astro.props;
 const diagrams = diagramsFor(lang);
 const work = await getWork(lang);
 const c = {
-  en: { title: 'Work — Eduardo Fortuny', desc: 'Products I build and ship, and the kind of work I do for clients.', eyebrow: `Work / ${work.length} cases`, h1: ['Things I ', 'built', ', and why they exist.'], lede: 'MiSalaTV and Rate Me! are open source. Client projects are described by what was built and how, never by who it was for.', product: 'My product', client: 'Client work' },
-  es: { title: 'Proyectos — Eduardo Fortuny', desc: 'Productos que construyo y lanzo, y el tipo de trabajo que hago para clientes.', eyebrow: `Proyectos / ${work.length} casos`, h1: ['Cosas que ', 'construí', ', y por qué existen.'], lede: 'MiSalaTV y Rate Me! son de código abierto. Los proyectos de clientes se describen por lo que se construyó y cómo, nunca por para quién.', product: 'Producto propio', client: 'Para cliente' },
+  en: { title: 'Work — Eduardo Fortuny', desc: 'Products I build and ship, and the kind of work I do for clients.', eyebrow: `Work / ${work.length} cases`, h1: ['Things I ', 'built', ', and why they exist.'], lede: 'misala.tv and Rate Me! are open source. Client projects are described by what was built and how, never by who it was for.', product: 'My product', client: 'Client work' },
+  es: { title: 'Proyectos — Eduardo Fortuny', desc: 'Productos que construyo y lanzo, y el tipo de trabajo que hago para clientes.', eyebrow: `Proyectos / ${work.length} casos`, h1: ['Cosas que ', 'construí', ', y por qué existen.'], lede: 'misala.tv y Rate Me! son de código abierto. Los proyectos de clientes se describen por lo que se construyó y cómo, nunca por para quién.', product: 'Producto propio', client: 'Para cliente' },
 }[lang];
 ---
 
